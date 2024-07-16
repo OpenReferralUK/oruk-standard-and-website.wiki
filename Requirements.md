@@ -1,0 +1,133 @@
+# Requirements
+
+## 1.0 Dashboard
+
+### 1.1 Use cases
+
+#### a) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of a _consumer of services_ looking for services to integrate into their system.
+
+This user is interested in the content of feeds, e.g. their coverage and richness.
+
+#### b) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of a **commissioner of services**
+
+This user may e.g. be interested in who developed the feed etc.
+
+#### c) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of quality assurance for the **incentive schene**
+
+Validity and availability of the feed are criteria contributory to award of incentives.
+
+#### d) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the project goal of building an enthsiastic and **infomed commmunity**
+
+For a general audience, it is important to give a sense that ORUK is active and is increasingly widely adopted.
+
+### 1.2 Functional requirements
+
+#### a) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ partition / specialise the dashboard functionality 
+
+i.e. to target use cases separately eg with a browsable _directory_ of services (cases a,b,d) and a _dashboard_ to monitor availability (case c)
+
+#### b) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ present a tabular display for users with in-band browsers
+
+#### c) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide a non-tabular equialent for users of samller screens
+
+#### d) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ offer sorting and/or filtering of tablular display 
+
+Particularly usefu to support _directory_ functionality.
+
+#### e) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ paginate tabular display past a certain number of rows.
+
+#### f) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ enable click-through to a detail view of validation for a chosen table row
+
+#### g) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ make detail views available at a bookmarkable permalink
+
+To suport use case 1.1(c)
+
+#### h) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ provide a simple administrator CRUD interface for creating and updating dashboard organisation
+
+Not public-facing, does not need to be branded.
+
+#### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide UI to configure preferences for notifcation of service administrator if validation fails
+
+## 2.0 Validator
+
+### 2.1 Use cases
+
+#### a) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support tne needs of feed _developers_
+
+#### b) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of feed owners hoping to be eligible for incentive scheme
+
+#### c) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ interoperate with the dashboard
+
+#### d) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ support the needs of feed consumers lookng to understande the richness of feeds
+
+This use case may better be served by directory functionality in the dashboard (instead).
+
+### 2.2 Functional requirements
+
+#### a) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ offer a choice of at least two levels of validation. 
+
+#### b) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ offer multiple configurable levels of validation and / or…
+
+#### c) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ allow opt-in/out to specific validations
+
+#### d) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show pass or fail of eact griek
+
+#### e) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ explain failures
+
+#### f) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$  integrate validation documentation
+
+#### g) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show number of records reported for endpoint
+
+#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ may provice results asynchronously
+
+#### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ may confrue fuew nad cinnteckejsdokreshahdfe
+
+#### j) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide richness metrics
+
+#### k) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ allow choice of validation according to v1.0 or v3.0 specification
+
+Alternatively may be better handled by dashboard.
+
+#### k) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide up-to-dateness merrics
+
+Alternatively may be better handled by dashboard.
+
+## 3.0 General
+
+### 3.1 Functional requirements
+
+#### a) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ supprt user appearance preferences
+
+#### b) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ upgrade online documentation to v3.0 of specification
+
+#### c) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide documentation of the legacy 1.0 specificatiom
+
+#### d) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate documentation website with main website
+
+#### e) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ intergate dashboard and validator into main website
+
+#### f) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ make necessary changes to website navigation
+
+#### g) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ retain existing visual styling 
+
+#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ revise informarion architecture for some or all of the website
+
+#### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide one of more directories of the website which work as 'content dumps' where arbitrary new materials can be added (eg documents, news stories etc)
+
+#### j) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ deprecate existing api query tool
+
+#### k) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ deprecate existing service packaging tool
+
+#### l) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ retain compatibility with existing subdomains
+
+### 3.2 Non-functional requirements
+
+#### a) will not support non-English (eg Welsh, Gaelic) language content
+
+#### b) make source available under an open licence
+
+ie in this repsoitory
+
+#### c) publish transparenly on a public GitBug repository, with ownership to be relinguished ar end of project
+
+ie this repository
