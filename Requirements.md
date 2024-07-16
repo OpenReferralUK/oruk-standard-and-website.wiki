@@ -70,7 +70,7 @@ This use case may better be served by directory functionality in the dashboard (
 
 #### c) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ allow opt-in/out to specific validations
 
-#### d) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show pass or fail of eact griek
+#### d) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show pass or fail of each validation
 
 #### e) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ explain failures
 
