@@ -78,13 +78,11 @@ This use case may better be served by directory functionality in the dashboard (
 
 #### g) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show number of records reported for endpoint
 
-#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ may provice results asynchronously
+#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ may provide results 
 
-#### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ may confrue fuew nad cinnteckejsdokreshahdfe
+#### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide richness metrics
 
-#### j) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide richness metrics
-
-#### k) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ allow choice of validation according to v1.0 or v3.0 specification
+#### j) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ allow choice of validation according to v1.0 or v3.0 specification
 
 Alternatively may be better handled by dashboard.
 
