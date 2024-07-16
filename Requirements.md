@@ -96,19 +96,21 @@ Alternatively may be better handled by dashboard.
 
 #### a) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ supprt user appearance preferences
 
+e.g. dark mode
+
 #### b) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ upgrade online documentation to v3.0 of specification
 
 #### c) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide documentation of the legacy 1.0 specificatiom
 
 #### d) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate documentation website with main website
 
-#### e) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ intergate dashboard and validator into main website
+#### e) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate dashboard and validator into main website
 
 #### f) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ make necessary changes to website navigation
 
 #### g) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ retain existing visual styling 
 
-#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ revise informarion architecture for some or all of the website
+#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ revise information architecture for some or all of the website
 
 #### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide one of more directories of the website which work as 'content dumps' where arbitrary new materials can be added (eg documents, news stories etc)
 
