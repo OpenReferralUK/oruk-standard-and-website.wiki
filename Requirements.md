@@ -16,7 +16,7 @@ This user may e.g. be interested in who developed the feed etc.
 
 Validity and availability of the feed are criteria contributory to award of incentives.
 
-#### d) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the project goal of building an enthsiastic and **infomed commmunity**
+#### d) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the project goal of building an enthusiastic and **informed community**
 
 For a general audience, it is important to give a sense that ORUK is active and is increasingly widely adopted.
 
