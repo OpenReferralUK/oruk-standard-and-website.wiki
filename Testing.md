@@ -4,7 +4,7 @@
 
 ## Cypress
 
-The current advice (as of 17.7.24) from the Next.js website is that component testing is unsupported for async Server Components, and that E2E testing should be used instead. This is the approach we have adopted.
+The current advice (as of 17.7.24) from the [Next.js website](https://nextjs.org/docs/app/building-your-application/testing) is that component testing is unsupported for async Server Components, and that E2E testing should be used instead. This is the approach we have adopted.
 
 [[/images/next_test_reccomenations.png|Next.js website screenshot]]
 
