@@ -112,7 +112,7 @@ e.g. dark mode
 
 #### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ revise information architecture for some or all of the website
 
-#### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide one of more directories of the website which work as 'content dumps' where arbitrary new materials can be added (eg documents, news stories etc)
+#### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide one of more directories of the website which work as 'content dumps' where arbitrary new materials can be added (eg documents, minutes, news stories etc)
 
 #### j) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ deprecate existing api query tool
 
