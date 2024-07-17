@@ -128,6 +128,14 @@ e.g. dark mode
 
 ie in this repsoitory
 
-#### c) publish transparenly on a public GitBug repository, with ownership to be relinguished ar end of project
+#### c) publish transparently on a public GitHub repository, with ownership to be relinquished at end of project
 
 ie this repository
+
+#### d) include a test suite
+
+For more details see [Testing](Testing)
+
+#### e) be accessible
+
+For more details see [A11y](A11y)
