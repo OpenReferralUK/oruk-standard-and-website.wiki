@@ -10,3 +10,6 @@ The current advice (as of 17.7.24) from the [Next.js website](https://nextjs.org
 
 E2E tests can be run from the root of the project by doing `yarn run cy:open`
 
+## Storybook
+
+Visual regression testing is available via Storybook. `yarn run storybook`. It would be possible to automate regression testing using eg [Chromatic](https://www.chromatic.com) but as this adds cost and complexity, this is not presently implemented.
