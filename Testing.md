@@ -1,0 +1,9 @@
+# Testing
+
+** NB this is NOT yet in `main` - see the branch `hello-validator` **
+
+## Cypress
+
+The current advice (as of 17.7.24) from the Next.js website is that component testing is unsupported for async Server Components, and that E2E testing should be used instead. This is the approach we have adopted.
+
+E2E tests can be run from the root of the project by doing `yarn run cy:open`
