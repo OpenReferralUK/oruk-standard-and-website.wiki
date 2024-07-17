@@ -17,6 +17,7 @@
 
 1. App route ✅ 
 0. Hello world page ✅ 
+0. Proof of concept Github action to get JSON from API ✅ 
 0. ...
 
 ## Validator
