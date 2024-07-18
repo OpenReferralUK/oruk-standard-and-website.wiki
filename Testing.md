@@ -14,6 +14,10 @@ E2E tests can be run from the root of the project by doing `yarn run cy:open`
 
 NB: You will need a local running in stance of the app. eg do `yarn hub`
 
+## Cypress / ace-core
+
+Cypress is also configured to perform automated [accessibility](Accessibility) testing.
+
 ## Storybook
 
 Visual regression testing is available via Storybook. `yarn run storybook`. It would be possible to automate regression testing using eg [Chromatic](https://www.chromatic.com) but as this adds cost and complexity, this is not presently implemented.
