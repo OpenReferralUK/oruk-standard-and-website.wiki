@@ -12,7 +12,7 @@ Although numerous hosting scenarios are possible, we are hosting via Netlify.
 
 [[/images/architecture.png|system architecture]]
 
-This file is also available as a [PDF (right click to download)](/files/architecture-0_2.pdf).
+This file is also available as a [PDF (right click to download)](https://github.com/tpximpact/mhclg-oruk/wiki/files/architecture-0_2.pdf).
 
 ## Hosting requirements
 
