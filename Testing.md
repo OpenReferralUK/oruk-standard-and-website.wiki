@@ -12,6 +12,8 @@ The current advice (as of 17.7.24) from the [Next.js website](https://nextjs.org
 
 E2E tests can be run from the root of the project by doing `yarn run cy:open`
 
+NB: You will need a local running in stance of the app. eg do `yarn hub`
+
 ## Storybook
 
 Visual regression testing is available via Storybook. `yarn run storybook`. It would be possible to automate regression testing using eg [Chromatic](https://www.chromatic.com) but as this adds cost and complexity, this is not presently implemented.
@@ -19,3 +21,13 @@ Visual regression testing is available via Storybook. `yarn run storybook`. It w
 ## Jest
 
 Jest is also configured for unit testing of eg utility functions etc.  `yarn run jest` Note that at present we do NOT use Jest for component testing.
+
+# Code Quality
+
+## Prettier
+
+Prettier is configured to enforce coding standards (and automatically fix problems) . Do `yarn tidy`.
+
+## ESLint
+
+Prettier is configured to monitor code quality. Do `yarn lint`.
