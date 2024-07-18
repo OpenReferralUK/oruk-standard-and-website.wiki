@@ -14,9 +14,11 @@ E2E tests can be run from the root of the project by doing `yarn run cy:open`
 
 NB: You will need a local running in stance of the app. eg do `yarn hub`
 
-## Cypress / ace-core
+## Axe
 
-Cypress is also configured to perform automated [accessibility](Accessibility) testing.
+Cypress is also configured to perform automated [accessibility](Accessibility) testing using Axe as part of the standard test suite.
+
+In addition, Axe is also enabled client-side in the `development` environment (only) and will log information continuously to the browser co console.
 
 ## Storybook
 
