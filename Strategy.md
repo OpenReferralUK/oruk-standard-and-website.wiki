@@ -2,9 +2,13 @@
 
 ## Summary
 
-The site is a Next.js application.
+The site is a [Next.js](https://nextjs.org) application.
 
-Although numerous hosting scenarios are possible, we are hosting via Netlify.
+Although numerous hosting scenarios are possible, we are hosting our proof-of-concept site on [Netlify](https://www.netlify.com).
+
+The previous 'Developer' site is now part of this site.
+
+Content management - which previously used Strapi - has been simplified to use [Markdown](https://www.markdownguide.org/basic-syntax/) files stored in this repository.
 
 ## System architecture
 
@@ -20,4 +24,4 @@ The web host must provide
 
 - Next.js runtime
 - configuration of subdomains (to point legacy subdomains to new URIs with an HTTP code 301)
-- continuous build every time the main branch on GitHub receives a pull.
+- continuous build every time the main branch on GitHub receives a push.
