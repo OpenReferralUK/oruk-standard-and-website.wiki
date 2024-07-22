@@ -74,11 +74,11 @@ This use case may better be served by directory functionality in the dashboard (
 
 #### e) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ explain failures
 
-#### f) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$  integrate validation documentation
+#### f) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate validation documentation
 
 #### g) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show number of records reported for endpoint
 
-#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ may provide results 
+#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide results 
 
 #### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide richness metrics
 
