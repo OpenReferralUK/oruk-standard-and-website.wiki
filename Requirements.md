@@ -52,13 +52,13 @@ Not public-facing, does not need to be branded.
 
 ### 2.1 Use cases
 
-#### a) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support tne needs of feed _developers_
+#### a) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of feed _developers_
 
-#### b) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of feed owners hoping to be eligible for incentive scheme
+#### b) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of feed owners hoping to be eligible for incentive scheme. Could be large or small depending on the terms of the scheme
 
 #### c) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ interoperate with the dashboard
 
-#### d) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ support the needs of feed consumers lookng to understande the richness of feeds
+#### d) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ support the needs of feed consumers lookng to understand the richness of feeds
 
 This use case may better be served by directory functionality in the dashboard (instead).
 
@@ -82,13 +82,24 @@ This use case may better be served by directory functionality in the dashboard (
 
 #### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide richness metrics
 
-#### j) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ allow choice of validation according to v1.0 or v3.0 specification
+#### j) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ validate against version 3.0 UK profile
+
+#### k) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ validate against ORUK version 1
+
+#### l) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ validate against other profiles of version 3.x"
+Would require some soft-coding to accommodate other profiles.
+
+#### m) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ allow choice of validation according to v1.0 or v3.0 specification
 
 Alternatively may be better handled by dashboard.
 
-#### k) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide up-to-dateness merrics
+#### n) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide up-to-dateness metrics
 
 Alternatively may be better handled by dashboard.
+
+#### n) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ notify specific people when scheduled validations fail
+
+Possibly by email. After every failure or persistent failures.
 
 ## 3.0 General
 
@@ -126,7 +137,7 @@ e.g. dark mode
 
 #### b) make source available under an open licence
 
-ie in this repsoitory
+ie in this repository
 
 #### c) publish transparently on a public GitHub repository, with ownership to be relinquished at end of project
 
