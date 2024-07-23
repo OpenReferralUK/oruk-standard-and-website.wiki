@@ -78,7 +78,7 @@ This use case may better be served by directory functionality in the dashboard (
 
 #### g) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show number of records reported for endpoint
 
-#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide results 
+#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide a full copy of the data returned from the server (ie to support use case 2.1a)
 
 #### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide richness metrics
 
