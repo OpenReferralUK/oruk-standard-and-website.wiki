@@ -78,7 +78,9 @@ This use case may better be served by directory functionality in the dashboard (
 
 #### g) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show number of records reported for endpoint
 
-#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide a full copy of the data returned from the server (ie to support use case 2.1a)
+#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide a full verbatim copy of the data returned from the server (ie to support use case 2.1a). 
+
+ie If you are debugging a service you're developing, you might be returning eg JSON that doesn't parse. To help you debug this, we may round trip a copy of the document your feed returned, so you can investigate.
 
 #### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide richness metrics
 
