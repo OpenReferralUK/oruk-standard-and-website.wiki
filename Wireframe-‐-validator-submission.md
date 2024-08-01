@@ -9,4 +9,4 @@ Feed Address (eg https ://example.com/endpoint)
 [text input]
 [button]
 
-You can also view [an example validation report](/wireframe)
+You can also view [an example validation report](/Wireframe-%E2%80%90-validator-result)
