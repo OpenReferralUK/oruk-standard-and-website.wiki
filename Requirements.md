@@ -48,6 +48,8 @@ Not public-facing, does not need to be branded.
 
 #### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide UI to configure preferences for notifcation of service administrator if validation fails
 
+#### j) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ extend the UK profile to include extra fields so we can fully populate the Dashboard from feeds. Extra fields would be: Organisation name and URL, Developer name and URL, and summary text
+
 ## 2.0 Validator
 
 ### 2.1 Use cases
