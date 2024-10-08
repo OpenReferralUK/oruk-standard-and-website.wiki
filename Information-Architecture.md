@@ -2,7 +2,7 @@
 
 *(Please see [the site map](https://github.com/tpximpact/mhclg-oruk/blob/main/documentation/IA.pdf))*
 
-![](blob:https://github.com/5e32a39b-1a5e-4faa-9a2c-60d1952951c8)
+![](https://github.com/5e32a39b-1a5e-4faa-9a2c-60d1952951c8)
 
 ## Executive summary
 
