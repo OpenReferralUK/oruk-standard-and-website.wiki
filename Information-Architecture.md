@@ -26,7 +26,7 @@ This section is built on the fly - it is a date-ordered list of any sub pages (i
 
 Arbitrary content eg blog articles, news stories, meeting minutes, announcements, and case studies (in the first place, the existing onees, but replaced as soon as poosible by new ones).
 
-### 2.0 Playbook
+### 2.0 Guide
 
 HTML version of the Playbook (hopefully automatically generated)
 
@@ -57,6 +57,10 @@ Stet.
 #### 4.3 API
 
 Swagger 
+
+In the minimal case, the documentation covers v3.0 of the standard.
+
+As a nice-to-have documentation is available in multiple versions corresponding to vv3.0 and 1.0 of the API: each page (Swagger, ERD etc) has an affordance to pick which version (and display a deprecation warning if it's not the latest), and toggles the appropriate content. As an additional feature, this could be cookied. For discussion, might you want to view both versions of the API at the same time (eg for comparison?)
 
 #### 4.4 ERD & Notes
 
