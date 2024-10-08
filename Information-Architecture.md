@@ -52,21 +52,11 @@ Stet.
 
 #### 4.2 Dashboard
 
-#### 4.3 v1.0 docs
+#### 4.3 API
 
-Every page to be clearly bannered 'OBSOLETE' at the top, with a pointer to similar content in v3.0.
+Swagger 
 
-Existing docs copy & paste. 
-
-#### 4.4 v3.0 docs
-
-##### 4.4.1 Swagger
-
-##### 4.4.2 ERD
-
-##### 4.4.3 Changelog
-
-##### 4.4.n ?
+#### 4.4 ERD & Notes
 
 ## Existing sites
 
