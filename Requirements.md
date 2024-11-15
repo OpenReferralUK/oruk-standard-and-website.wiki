@@ -4,15 +4,15 @@
 
 ### 1.1 Use cases
 
-#### a) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of a _consumer of services_ looking for services to integrate into their system.
+#### a) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of a _consumer of services_ looking for services to integrate into their system.
 
 This user is interested in the content of feeds, e.g. their coverage and richness.
 
-#### b) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of a **commissioner of services**
+#### b) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of a **commissioner of services**
 
 This user may e.g. be interested in who developed the feed etc.
 
-#### c) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of quality assurance for the **incentive schene**
+#### c) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of quality assurance for the **incentive schene**
 
 Validity and availability of the feed are criteria contributory to award of incentives.
 
@@ -22,23 +22,23 @@ For a general audience, it is important to give a sense that ORUK is active and 
 
 ### 1.2 Functional requirements
 
-#### a) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ partition / specialise the dashboard functionality 
+#### a) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ partition / specialise the dashboard functionality 
 
 i.e. to target use cases separately eg with a browsable _directory_ of services (cases a,b,d) and a _dashboard_ to monitor availability (case c)
 
-#### b) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ present a tabular display for users with in-band browsers
+#### b) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ present a tabular display for users with in-band browsers
 
-#### c) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide a non-tabular equialent for users of samller screens
+#### c) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide a non-tabular equialent for users of samller screens
 
-#### d) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ offer sorting and/or filtering of tablular display 
+#### d) ✅ ❌ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ offer sorting and/or filtering of tablular display 
 
 Particularly usefu to support _directory_ functionality.
 
-#### e) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ paginate tabular display past a certain number of rows.
+#### e) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ paginate tabular display past a certain number of rows.
 
-#### f) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ enable click-through to a detail view of validation for a chosen table row
+#### f) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ enable click-through to a detail view of validation for a chosen table row
 
-#### g) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ make detail views available at a bookmarkable permalink
+#### g) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ make detail views available at a bookmarkable permalink
 
 To suport use case 1.1(c)
 
@@ -54,11 +54,11 @@ Not public-facing, does not need to be branded.
 
 ### 2.1 Use cases
 
-#### a) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of feed _developers_
+#### a) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of feed _developers_
 
-#### b) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of feed owners hoping to be eligible for incentive scheme. Could be large or small depending on the terms of the scheme
+#### b) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the needs of feed owners hoping to be eligible for incentive scheme. Could be large or small depending on the terms of the scheme
 
-#### c) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ interoperate with the dashboard
+#### c) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ interoperate with the dashboard
 
 #### d) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ support the needs of feed consumers lookng to understand the richness of feeds
 
@@ -66,40 +66,48 @@ This use case may better be served by directory functionality in the dashboard (
 
 ### 2.2 Functional requirements
 
-#### a) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ offer a choice of at least two levels of validation. 
+#### a) ❌ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ offer a choice of at least two levels of validation. 
 
-#### b) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ offer multiple configurable levels of validation and / or…
+**Note that multiple levels are no longer needed as we have improved performance. We now offer full validation at all times.**
 
-#### c) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ allow opt-in/out to specific validations
+#### b) ❌ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ offer multiple configurable levels of validation and / or…
 
-#### d) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show pass or fail of each validation
+** no longer needed **
 
-#### e) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ explain failures
+#### c) ❌ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ allow opt-in/out to specific validations
+
+** no longer needed **
+
+#### d) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show pass or fail of each validation
+
+#### e) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ explain failures
 
 #### f) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate validation documentation
 
-#### g) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show number of records reported for endpoint
+#### g) ❌ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show number of records reported for endpoint
 
-#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide a full verbatim copy of the data returned from the server (ie to support use case 2.1a). 
+Removed from requirements (conflicts with (i) below)
+
+#### h) ❌ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide a full verbatim copy of the data returned from the server (ie to support use case 2.1a). 
 
 ie If you are debugging a service you're developing, you might be returning eg JSON that doesn't parse. To help you debug this, we may round trip a copy of the document your feed returned, so you can investigate.
 
 #### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide richness metrics
 
-#### j) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ validate against version 3.0 UK profile
+#### j) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ validate against version 3.0 UK profile
 
-#### k) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ validate against ORUK version 1
+#### k) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ validate against ORUK version 1
 
-#### l) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ validate against other profiles of version 3.x"
+#### l) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ validate against other profiles of version 3.x"
 Would require some soft-coding to accommodate other profiles.
 
-#### m) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ allow choice of validation according to v1.0 or v3.0 specification
+#### m) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ allow choice of validation according to v1.0 or v3.0 specification
 
 Alternatively may be better handled by dashboard.
 
-#### n) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide up-to-dateness metrics
+#### n) ❌ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide up-to-dateness metrics
 
-Alternatively may be better handled by dashboard.
+✅ Alternatively may be better handled by dashboard.
 
 #### n) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ notify specific people when scheduled validations fail
 
@@ -117,33 +125,33 @@ e.g. dark mode
 
 #### c) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide documentation of the legacy 1.0 specificatiom
 
-#### d) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate documentation website with main website
+#### d) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate documentation website with main website
 
-#### e) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate dashboard and validator into main website
+#### e) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate dashboard and validator into main website
 
-#### f) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ make necessary changes to website navigation
+#### f) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ make necessary changes to website navigation
 
 #### g) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ retain existing visual styling 
 
-#### h) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ revise information architecture for some or all of the website
+#### h) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ revise information architecture for some or all of the website
 
-#### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide one of more directories of the website which work as 'content dumps' where arbitrary new materials can be added (eg documents, minutes, news stories etc)
+#### i) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide one of more directories of the website which work as 'content dumps' where arbitrary new materials can be added (eg documents, minutes, news stories etc)
 
-#### j) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ deprecate existing api query tool
+#### j) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ deprecate existing api query tool
 
-#### k) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ deprecate existing service packaging tool
+#### k) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ deprecate existing service packaging tool
 
 #### l) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ retain compatibility with existing subdomains
 
 ### 3.2 Non-functional requirements
 
-#### a) will not support non-English (eg Welsh, Gaelic) language content
+#### a) ✅ will not support non-English (eg Welsh, Gaelic) language content
 
-#### b) make source available under an open licence
+#### b) ✅ make source available under an open licence
 
 ie in this repository
 
-#### c) publish transparently on a public GitHub repository, with ownership to be relinquished at end of project
+#### c) ✅ publish transparently on a public GitHub repository, with ownership to be relinquished at end of project
 
 ie this repository
 
@@ -151,6 +159,6 @@ ie this repository
 
 For more details see [Testing](Testing)
 
-#### e) be accessible
+#### e) ✅ be accessible
 
 For more details see [A11y](A11y)
