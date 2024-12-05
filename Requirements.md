@@ -60,7 +60,7 @@ Not public-facing, does not need to be branded.
 
 #### c) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ interoperate with the dashboard
 
-#### d) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ support the needs of feed consumers lookng to understand the richness of feeds
+#### d) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ support the needs of feed consumers looking to understand the richness of feeds
 
 This use case may better be served by directory functionality in the dashboard (instead).
 
