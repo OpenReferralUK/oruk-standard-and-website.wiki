@@ -117,7 +117,7 @@ Possibly by email. After every failure or persistent failures.
 
 ### 3.1 Functional requirements
 
-#### a) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ supprt user appearance preferences
+#### a) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ support user appearance preferences
 
 e.g. dark mode
 
