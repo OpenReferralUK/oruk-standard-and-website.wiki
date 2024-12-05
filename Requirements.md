@@ -123,7 +123,7 @@ e.g. dark mode
 
 #### b) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ upgrade online documentation to v3.0 of specification
 
-#### c) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide documentation of the legacy 1.0 specificatiom
+#### c) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide documentation of the legacy 1.0 specification
 
 #### d) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate documentation website with main website
 
