@@ -16,7 +16,7 @@ This user may e.g. be interested in who developed the feed etc.
 
 Validity and availability of the feed are criteria contributory to award of incentives.
 
-#### d) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the project goal of building an enthusiastic and **informed community**
+#### d) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ support the project goal of building an enthusiastic and **informed community**
 
 For a general audience, it is important to give a sense that ORUK is active and is increasingly widely adopted.
 
@@ -32,7 +32,7 @@ i.e. to target use cases separately eg with a browsable _directory_ of services 
 
 #### d) ✅ ❌ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ offer sorting and/or filtering of tablular display 
 
-Particularly usefu to support _directory_ functionality.
+Particularly useful to support _directory_ functionality. Sorting is implemented, filtering not - this is because the function is not needed.
 
 #### e) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ paginate tabular display past a certain number of rows.
 
@@ -46,9 +46,13 @@ To suport use case 1.1(c)
 
 Not public-facing, does not need to be branded.
 
-#### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide UI to configure preferences for notifcation of service administrator if validation fails
+#### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide UI to configure preferences for notification of service administrator if validation fails
 
-#### j) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ extend the UK profile to include extra fields so we can fully populate the Dashboard from feeds. Extra fields would be: Organisation name and URL, Developer name and URL, and summary text
+Notifications are out of scope.
+
+#### j) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ extend the UK profile to include extra fields so we can fully populate the Dashboard from feeds. Extra fields would be: Organisation name and URL, Developer name and URL, and summary text
+
+This is being done via a submission form through the website.
 
 ## 2.0 Validator
 
@@ -62,7 +66,7 @@ Not public-facing, does not need to be branded.
 
 #### d) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ support the needs of feed consumers looking to understand the richness of feeds
 
-This use case may better be served by directory functionality in the dashboard (instead).
+This use case may better be served by directory functionality in the dashboard (instead). Out of scope as not needed and affected processing time.
 
 ### 2.2 Functional requirements
 
@@ -82,7 +86,7 @@ This use case may better be served by directory functionality in the dashboard (
 
 #### e) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ explain failures
 
-#### f) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate validation documentation
+#### f) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate validation documentation
 
 #### g) ❌ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ show number of records reported for endpoint
 
@@ -93,6 +97,8 @@ Removed from requirements (conflicts with (i) below)
 ie If you are debugging a service you're developing, you might be returning eg JSON that doesn't parse. To help you debug this, we may round trip a copy of the document your feed returned, so you can investigate.
 
 #### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide richness metrics
+
+Same as 1.2d which is out of scope.
 
 #### j) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ validate against version 3.0 UK profile
 
@@ -109,9 +115,9 @@ Alternatively may be better handled by dashboard.
 
 ✅ Alternatively may be better handled by dashboard.
 
-#### n) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ notify specific people when scheduled validations fail
+#### n) ❌ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ notify specific people when scheduled validations fail
 
-Possibly by email. After every failure or persistent failures.
+Possibly by email. After every failure or persistent failures. Notifications are out of scope. 
 
 ## 3.0 General
 
@@ -121,9 +127,9 @@ Possibly by email. After every failure or persistent failures.
 
 e.g. dark mode
 
-#### b) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ upgrade online documentation to v3.0 of specification
+#### b) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ upgrade online documentation to v3.0 of specification
 
-#### c) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide documentation of the legacy 1.0 specification
+#### c) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide documentation of the legacy 1.0 specification
 
 #### d) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ integrate documentation website with main website
 
@@ -131,7 +137,7 @@ e.g. dark mode
 
 #### f) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ make necessary changes to website navigation
 
-#### g) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ retain existing visual styling 
+#### g) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ retain existing visual styling 
 
 #### h) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ revise information architecture for some or all of the website
 
@@ -143,6 +149,7 @@ e.g. dark mode
 
 #### l) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ retain compatibility with existing subdomains
 
+This needs to be done by the domain name administrator.
 ### 3.2 Non-functional requirements
 
 #### a) ✅ will not support non-English (eg Welsh, Gaelic) language content
