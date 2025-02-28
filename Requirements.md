@@ -46,13 +46,13 @@ To suport use case 1.1(c)
 
 Not public-facing, does not need to be branded.
 
-#### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide UI to configure preferences for notification of service administrator if validation fails
+#### i) ❌ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide UI to configure preferences for notification of service administrator if validation fails
 
-Notifications are out of scope.
+Not doing, notifications are out of scope.
 
 #### j) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ extend the UK profile to include extra fields so we can fully populate the Dashboard from feeds. Extra fields would be: Organisation name and URL, Developer name and URL, and summary text
 
-This is being done via a submission form through the website.
+This is being done via a submission form through the website instead.
 
 ## 2.0 Validator
 
@@ -64,9 +64,9 @@ This is being done via a submission form through the website.
 
 #### c) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ interoperate with the dashboard
 
-#### d) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ support the needs of feed consumers looking to understand the richness of feeds
+#### d) ❌ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ support the needs of feed consumers looking to understand the richness of feeds
 
-This use case may better be served by directory functionality in the dashboard (instead). Out of scope as not needed and affected processing time.
+This use case may better be served by directory functionality in the dashboard (instead). Also out of scope as not needed and affected processing time.
 
 ### 2.2 Functional requirements
 
@@ -96,7 +96,7 @@ Removed from requirements (conflicts with (i) below)
 
 ie If you are debugging a service you're developing, you might be returning eg JSON that doesn't parse. To help you debug this, we may round trip a copy of the document your feed returned, so you can investigate.
 
-#### i) ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide richness metrics
+#### i) ❌ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ provide richness metrics
 
 Same as 1.2d which is out of scope.
 
@@ -117,7 +117,7 @@ Alternatively may be better handled by dashboard.
 
 #### n) ❌ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ notify specific people when scheduled validations fail
 
-Possibly by email. After every failure or persistent failures. Notifications are out of scope. 
+Possibly by email. After every failure or persistent failures. Not doing as notifications are out of scope. 
 
 ## 3.0 General
 
