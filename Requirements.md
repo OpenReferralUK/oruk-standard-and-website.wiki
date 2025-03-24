@@ -147,9 +147,10 @@ e.g. dark mode
 
 #### k) ✅ ${{\color{GoldenRod}\normalsize{\textsf{  May\ \}}}}\$ deprecate existing service packaging tool
 
-#### l) ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ retain compatibility with existing subdomains
+#### l) ✅ ${{\color{LimeGreen}\normalsize{\textsf{  Must\ \}}}}\$ retain compatibility with existing subdomains
 
-This needs to be done by the domain name administrator.
+We have implemented a wildcard domain so that any .openreferraluk.org site will direct to the homepage.
+
 ### 3.2 Non-functional requirements
 
 #### a) ✅ will not support non-English (eg Welsh, Gaelic) language content
