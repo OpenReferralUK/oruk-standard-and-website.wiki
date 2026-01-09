@@ -1,0 +1,980 @@
+# Technical Architecture
+
+## Overview
+
+The Open Referral UK (ORUK) platform is a modern, full-stack web application built with Next.js 16, React 19, and TypeScript. It serves as the primary resource hub for the Open Referral UK data standard, providing documentation, developer tools, validation services, and community resources.
+
+**Key Objectives:**
+- Provide comprehensive documentation and resources for the ORUK standard
+- Offer developer tools for validation, testing, and integration
+- Support local authorities in adopting the standard
+- Build and maintain a community around open service data
+
+---
+
+## Technology Stack
+
+### Core Framework
+- **Next.js 16** - React framework with App Router architecture
+  - Server Components for optimal performance
+  - File-based routing system
+  - Server Actions for data mutations
+  - Built-in API routes
+- **React 19** - Latest React with enhanced server component capabilities
+- **TypeScript 5.9** - Strict type checking for code quality and developer experience
+
+### Styling & UI
+- **CSS Modules** - Component-scoped styling with design tokens
+- **Design System** - Custom token-based design system (tokens.css)
+- **Inter Font** - Google Fonts integration for consistent typography
+- **React Icons** - Icon library for UI elements
+
+### Data & Validation
+- **MongoDB 7.0** - Document database for service registry and dashboard data
+- **Zod 4.x** - Runtime schema validation and type safety
+- **gray-matter** - Frontmatter parsing for markdown content
+- **marked** - Markdown to HTML conversion
+
+### Developer Experience
+- **ESLint** - Code linting with Next.js configuration
+- **Prettier** - Code formatting
+- **Jest** - Unit testing framework with React Testing Library
+- **Playwright** - End-to-end testing across browsers
+- **TypeScript Compiler** - Strict mode for maximum type safety
+
+### Infrastructure & Deployment
+- **Vercel** - Serverless deployment platform with CI/CD
+- **Vercel Analytics** - Performance and usage monitoring
+- **GitHub** - Version control and issue tracking integration
+- **GitHub Apps API** - Automated issue creation for service verification
+
+---
+
+## System Architecture
+
+### High-Level Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                         Client Browser                           │
+│                     (React 19 + Next.js)                        │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                             │ HTTPS
+                             │
+┌────────────────────────────▼────────────────────────────────────┐
+│                      Vercel Edge Network                         │
+│                    (CDN + Edge Functions)                        │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                 ┌───────────┴───────────┐
+                 │                       │
+┌────────────────▼─────────┐  ┌─────────▼──────────────┐
+│  Next.js App Router      │  │   Static Assets        │
+│  (Server Components)     │  │   (CSS, Images, JSON)  │
+└────────────────┬─────────┘  └────────────────────────┘
+                 │
+    ┌────────────┼────────────┐
+    │            │            │
+┌───▼──────┐ ┌──▼────────┐ ┌─▼──────────┐
+│ Content  │ │ MongoDB   │ │  External  │
+│ (Files)  │ │ Database  │ │  APIs      │
+└──────────┘ └───────────┘ └────────────┘
+```
+
+### Application Layers
+
+#### 1. **Presentation Layer** (`src/app/`, `src/components/`)
+Handles all user-facing interfaces and routing:
+
+- **App Router Pages** - File-based routing with dynamic segments
+- **Server Components** - Default rendering mode for optimal performance
+- **Client Components** - Interactive UI elements (forms, modals, validators)
+- **Layout System** - Hierarchical layouts with shared navigation
+- **Component Library** - Reusable, composable UI components
+
+**Key Components:**
+- `Header` - Global navigation with dynamic menu
+- `Crumbtrail` - Breadcrumb navigation
+- `Dashboard` - Service feed monitoring dashboard
+- `Validator` - API validation interface
+- `Documentation` - Interactive API documentation viewer
+- `DataModel` - Schema visualization and explorer
+
+#### 2. **Business Logic Layer** (`src/lib/`, `src/repositories/`, `src/models/`)
+Core application logic and data access:
+
+- **Repositories** - Data access patterns with type safety
+- **Models** - Zod schemas for runtime validation
+- **Services** - Business logic encapsulation
+- **Utilities** - Shared helper functions
+
+**Key Patterns:**
+```typescript
+// Repository Pattern - Type-safe data access
+BaseRepository<TDocument, TResponse, TInsert>
+  → ServiceRepository extends BaseRepository
+
+// Zod Validation - Runtime type safety
+serviceInputSchema → validated data → ServiceDocument
+```
+
+#### 3. **Data Layer** (`src/lib/mongodb.ts`)
+MongoDB integration with connection pooling:
+
+- **Singleton Pattern** - Single shared MongoClient across hot reloads
+- **Global Caching** - Reuses connections in development
+- **Typed Collections** - Type-safe database operations
+- **Error Handling** - Custom error types for MongoDB operations
+
+#### 4. **Content Management** (`content/`, utilities)
+File-based content system for documentation:
+
+- **Markdown Files** - Version-controlled documentation
+- **Frontmatter** - Metadata and configuration in YAML
+- **Dynamic Loading** - Runtime content loading and parsing
+- **Versioning** - Support for multiple specification versions
+
+---
+
+## Core Features & Implementation
+
+### 1. Service Registry & Dashboard
+
+**Purpose:** Track and monitor verified ORUK API feeds for health and compliance.
+
+**Architecture:**
+```
+User → Dashboard Page → ServiceRepository → MongoDB → Service Documents
+                     ↓
+              External API Calls (validation/health checks)
+                     ↓
+              Status Updates → Real-time Display
+```
+
+**Implementation:**
+- **Data Model** - `ServiceDocument` with nested fields for status tracking
+- **Repository** - `ServiceRepository` with custom queries for filtering
+- **Server Actions** - `createMessage()` for service registration
+- **GitHub Integration** - Automated issue creation for verification
+
+**Key Fields:**
+- `statusIsUp` - Endpoint availability
+- `statusIsValid` - ORUK compliance
+- `statusOverall` - Combined health status
+- `testDate` - Last validation timestamp
+
+### 2. API Validator Tool
+
+**Purpose:** Real-time validation of ORUK API feeds against specification.
+
+**Architecture:**
+```
+User Input (URL) → Validator Component (Client)
+                         ↓
+              Server Action → External Validator Service
+                         ↓
+              Validation Results → Formatted Display
+```
+
+**Features:**
+- Real-time validation feedback
+- Error highlighting and messages
+- Compliance checking against ORUK schema
+- Support for multiple specification versions
+
+### 3. Content Management System
+
+**Purpose:** Flexible, version-controlled documentation and resources.
+
+**Architecture:**
+```
+Markdown Files → gray-matter (frontmatter) → marked (HTML)
+     ↓                                            ↓
+Metadata Extraction                      Rendered Content
+     ↓                                            ↓
+Dynamic Routing ← Next.js App Router → Page Components
+```
+
+**Content Structure:**
+```
+content/
+├── metadata.json          # Site-wide configuration
+├── sitemap.json          # Navigation structure
+├── about/                # About pages with frontmatter
+├── adopt/                # Adoption resources
+│   ├── gantt/           # Project planning tools
+│   └── use-cases/       # Implementation examples
+├── case-studies/        # Real-world implementations
+├── community/           # Community resources
+│   ├── directory/       # Service provider directory
+│   └── join/            # Onboarding information
+├── developers/          # Technical documentation
+│   ├── api/             # API documentation
+│   ├── specification/   # ORUK specification
+│   ├── schemata/        # Schema documentation
+│   └── validator/       # Validation tools
+└── info/                # Legal and site info
+```
+
+**Key Utilities:**
+- `loadMarkdownContent()` - Load and parse markdown with frontmatter
+- `parseMarkdown()` - Convert markdown to HTML with extensions
+- `getPageByPath()` - Dynamic page resolution
+- `getAllContentVersions()` - Version management
+
+### 4. API Documentation System
+
+**Purpose:** Interactive OpenAPI specification viewer.
+
+**Architecture:**
+```
+OpenAPI Specs (JSON) → Version Selection → Dynamic Component
+        ↓                                         ↓
+specifications/                          Interactive Viewer
+├── 1.0/                                        ↓
+│   └── openapi.json                  Schema Explorer + Examples
+└── 3.0/
+    └── openapi.json
+```
+
+**Features:**
+- Version-specific documentation
+- Interactive schema browser
+- Request/response examples
+- Model definitions with relationships
+
+### 5. Middleware & Proxying
+
+**Purpose:** Hostname-based routing and redirects.
+
+**Implementation:**
+```typescript
+// src/proxy.ts - Middleware for subdomain routing
+export function proxy(req: NextRequest) {
+  const { hostname } = req.nextUrl
+  const targetPath = redirects[hostname]
+  if (targetPath) {
+    return NextResponse.redirect(redirectUrl, 308)
+  }
+  return NextResponse.next()
+}
+```
+
+**Use Cases:**
+- Subdomain management (e.g., forum.openreferraluk.org)
+- Legacy URL redirects
+- Multi-tenancy support
+
+---
+
+## Data Models & Schema
+
+### Service Document Schema
+
+```typescript
+interface ServiceDocument {
+  _id: ObjectId
+  name: { value: string }
+  publisher: { value: string, url: string }
+  developer: { value: string, url: string }
+  service: { value: string, url: string }
+  description: { value: string }
+  email: { value: string }
+  status: 'pending' | 'approved' | 'rejected'
+  statusNote?: string
+  schemaVersion: { value: string }
+  statusIsUp: { value: boolean }
+  statusIsValid: { value: boolean }
+  statusOverall: { value: boolean }
+  testDate: { value: Date | null }
+  lastTested: { value: Date | null }
+  active: boolean
+  createdAt: Date
+  updatedAt: Date
+}
+```
+
+**Design Rationale:**
+- Nested objects for complex fields (maintains flexibility)
+- Status fields for multi-dimensional health tracking
+- Timestamps for audit trail
+- Zod schemas for runtime validation
+
+### Content Frontmatter Schema
+
+```yaml
+---
+title: "Page Title"
+description: "Page description for SEO"
+version: "3.0"
+layout: "two-column" | "single-column"
+published: true
+lastUpdated: "2025-01-09"
+---
+```
+
+---
+
+## Routing & Navigation
+
+### File-Based Routing Structure
+
+```
+src/app/
+├── layout.tsx                    # Root layout (wraps all pages)
+├── page.js                       # Homepage (/)
+├── not-found.js                  # 404 page
+├── actions.js                    # Server actions
+├── [section]/                    # Dynamic catch-all routes
+│   └── page.js                   # Handles dynamic content pages
+├── about/
+│   └── [slug]/
+│       └── page.tsx              # /about/* pages
+├── adopt/
+│   └── [slug]/
+│       └── page.tsx              # /adopt/* pages
+├── case-studies/
+│   └── [id]/
+│       └── page.tsx              # /case-studies/* pages
+├── community/
+│   └── [slug]/
+│       └── page.tsx              # /community/* pages
+├── developers/
+│   ├── page.js                   # /developers
+│   ├── api/
+│   ├── dashboard/
+│   ├── validator/
+│   └── schemata/
+└── sitemap/
+    └── page.js                   # XML sitemap generation
+```
+
+### Navigation Hierarchy
+
+```typescript
+// Navigation built from sitemap.json and metadata.json
+{
+  "about": {
+    "label": "About",
+    "children": ["introducing", "steering", "benefits", ...]
+  },
+  "developers": {
+    "label": "Developers",
+    "children": ["overview", "specification", "api", "validator", ...]
+  },
+  ...
+}
+```
+
+**Features:**
+- Dynamic breadcrumbs based on current path
+- Hierarchical menus with active state
+- Configurable via `USE_NAV` environment variable
+
+---
+
+## State Management & Data Flow
+
+### Server-Side State
+- **Server Components** - Default rendering mode, no client-side JavaScript
+- **Server Actions** - Form submissions and data mutations
+- **MongoDB** - Persistent state storage
+
+### Client-Side State
+- **React State** - Local component state (forms, modals)
+- **Cookies** - User preferences (cookie consent, analytics)
+- **URL State** - Navigation and filtering
+
+### Data Flow Patterns
+
+#### 1. **Server Component Data Fetching**
+```typescript
+// Direct database access in server components
+export default async function DashboardPage() {
+  const repo = new ServiceRepository()
+  const services = await repo.findAll()
+  return <Dashboard services={services} />
+}
+```
+
+#### 2. **Server Actions for Mutations**
+```typescript
+'use server'
+export async function createMessage(formState, formData) {
+  const data = serviceInputSchema.parse(values)
+  const repo = new ServiceRepository()
+  const service = await repo.create(data)
+  revalidatePath('/developers/dashboard')
+  return toFormState(service)
+}
+```
+
+#### 3. **Client Components for Interactivity**
+```typescript
+'use client'
+export function ValidatorForm() {
+  const [result, setResult] = useState(null)
+  const handleSubmit = async (url) => {
+    const response = await fetch('/api/validate', { ... })
+    setResult(await response.json())
+  }
+  return <form onSubmit={handleSubmit}>...</form>
+}
+```
+
+---
+
+## Security & Authentication
+
+### Current Implementation
+- **No authentication required** - Public documentation site
+- **Server-side validation** - All inputs validated with Zod schemas
+- **GitHub App Authentication** - Secure API integration for issue creation
+- **Environment Variables** - Sensitive configuration not in VCS
+
+### Security Measures
+1. **Input Validation** - Zod schemas prevent malformed data
+2. **MongoDB Injection Protection** - Typed queries and parameterization
+3. **HTTPS Only** - Enforced by Vercel
+4. **Content Security** - No user-generated content execution
+5. **Rate Limiting** - Vercel platform-level protection
+
+### GitHub Integration Security
+```typescript
+// Using GitHub App authentication (more secure than PAT)
+import { createAppAuth } from '@octokit/auth-app'
+const auth = createAppAuth({
+  appId: process.env.GITHUB_APP_ID,
+  privateKey: process.env.GITHUB_PRIVATE_KEY,
+  installationId: process.env.GITHUB_INSTALLATION_ID,
+})
+```
+
+---
+
+## Testing Strategy
+
+### Unit Testing (Jest)
+
+**Framework:** Jest 30 with React Testing Library and ts-jest
+
+**Configuration:**
+```typescript
+// jest.config.ts
+{
+  preset: 'ts-jest',
+  testEnvironment: 'jsdom',
+  setupFilesAfterEnv: ['./jest.setup.ts'],
+  moduleNameMapper: {
+    '^@/(.*)$': '<rootDir>/src/$1'
+  }
+}
+```
+
+**Test Coverage:**
+- Component rendering and behavior
+- Utility functions
+- Data transformations
+- Schema validation
+- Repository methods
+
+**Example Structure:**
+```
+src/
+├── components/
+│   ├── Button/
+│   │   ├── Button.tsx
+│   │   └── __tests__/
+│   │       └── Button.test.tsx
+├── lib/
+│   └── __tests__/
+│       ├── mongodb.test.ts
+│       └── query-builder.test.ts
+└── repositories/
+    └── __tests__/
+        └── service-repository.test.ts
+```
+
+### End-to-End Testing (Playwright)
+
+**Framework:** Playwright 1.57 with multiple browser support
+
+**Configuration:**
+```typescript
+// playwright.config.ts
+{
+  testDir: 'src/e2e',
+  webServer: {
+    command: 'npm run dev',
+    url: 'http://localhost:3000',
+    timeout: 120000,
+  },
+  projects: [
+    { name: 'Desktop Chrome', use: devices['Desktop Chrome'] }
+  ]
+}
+```
+
+**Test Scenarios:**
+- Page navigation and routing
+- Form submissions
+- Dashboard functionality
+- Validator tool workflow
+- Content rendering
+- Mobile responsiveness
+
+**Example Test:**
+```typescript
+test('should submit service registration form', async ({ page }) => {
+  await page.goto('/developers/register')
+  await page.fill('[name="name"]', 'Test Service')
+  await page.fill('[name="serviceUrl"]', 'https://api.example.com')
+  await page.click('button[type="submit"]')
+  await expect(page.locator('.success-message')).toBeVisible()
+})
+```
+
+### Testing Scripts
+
+```bash
+# Unit tests
+yarn test              # Run all tests
+yarn test:watch        # Watch mode for development
+yarn test:ci           # CI mode with coverage
+
+# E2E tests
+yarn e2e               # Run Playwright tests
+```
+
+---
+
+## Performance Optimization
+
+### Build-Time Optimizations
+1. **Static Generation** - Pre-render static pages at build time
+2. **Incremental Static Regeneration** - Update static pages on demand
+3. **Image Optimization** - Next.js automatic image optimization
+4. **Code Splitting** - Automatic route-based splitting
+5. **Tree Shaking** - Remove unused code
+
+### Runtime Optimizations
+1. **Server Components** - Zero JavaScript for static content
+2. **MongoDB Connection Pooling** - Reuse database connections
+3. **React Suspense** - Streaming server rendering
+4. **Font Optimization** - Inter font with subset loading
+5. **CSS Modules** - Scope styles and eliminate unused CSS
+
+### Caching Strategy
+```typescript
+// Next.js caching configuration
+export const revalidate = 3600 // 1 hour
+
+// Dynamic revalidation
+revalidatePath('/developers/dashboard')
+```
+
+### Performance Metrics
+- **First Contentful Paint (FCP)** - Target: < 1.5s
+- **Largest Contentful Paint (LCP)** - Target: < 2.5s
+- **Time to Interactive (TTI)** - Target: < 3.0s
+- **Cumulative Layout Shift (CLS)** - Target: < 0.1
+
+---
+
+## Deployment & Infrastructure
+
+### Vercel Deployment
+
+**Platform Features:**
+- **Serverless Functions** - Automatic scaling for API routes
+- **Edge Network** - Global CDN for static assets
+- **Preview Deployments** - Automatic for pull requests
+- **Environment Variables** - Secure configuration management
+- **Analytics** - Built-in performance monitoring
+
+**Deployment Configuration:**
+```json
+// vercel.json
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "staging.openreferraluk.org" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ]
+}
+```
+
+### Build Process
+```bash
+1. Install dependencies: yarn install
+2. Type checking: tsc --noEmit
+3. Linting: yarn lint
+4. Unit tests: yarn test:ci
+5. Build: yarn build
+6. Deploy: vercel deploy --prod
+```
+
+### Environment Variables
+
+**Required:**
+```bash
+MONGODB_URI=mongodb+srv://...
+MONGODB_DB=oruk-production
+VALIDATOR_ENDPOINT=https://validator.openreferraluk.org/api/validate
+DASHBOARD_DETAILS_ENDPOINT=https://api.openreferraluk.org/dashboard
+```
+
+**Optional:**
+```bash
+USE_NAV=true                    # Enable navigation menu
+USE_COOKIES=true                # Enable cookie consent
+USE_NOWARRANTY=true            # Show warranty disclaimer
+GITHUB_APP_ID=123456           # GitHub App integration
+GITHUB_PRIVATE_KEY=...         # GitHub authentication
+GITHUB_INSTALLATION_ID=...     # GitHub installation ID
+```
+
+### Multi-Environment Strategy
+- **Production** - openreferraluk.org
+- **Staging** - staging.openreferraluk.org (noindex header)
+- **Preview** - Auto-generated URLs for PRs
+- **Local** - localhost:3000 with .env.local
+
+---
+
+## Monitoring & Observability
+
+### Vercel Analytics
+- **Real User Monitoring** - Performance metrics from actual users
+- **Deployment Insights** - Build times and success rates
+- **Function Execution** - Serverless function performance
+
+### Application Logging
+```typescript
+// Console logging in server components
+console.log('Creating new MongoClient connection...', MONGODB_URI)
+console.error('Failed to create GitHub issue:', error)
+```
+
+### Error Handling
+```typescript
+// Custom error types
+class ValidationError extends Error { ... }
+class MongoDBError extends Error { ... }
+
+// Try-catch with logging
+try {
+  const service = await repo.create(data)
+} catch (error) {
+  console.error('Service creation failed:', error)
+  return fromErrorToFormState(error)
+}
+```
+
+### Health Checks
+- **Dashboard Service** - Monitors all registered feeds
+- **Validator Service** - Checks endpoint availability
+- **Database Connection** - Connection pooling with timeout
+
+---
+
+## Development Workflow
+
+### Local Development Setup
+
+```bash
+# 1. Clone repository
+git clone https://github.com/tpximpact/mhclg-oruk.git
+cd mhclg-oruk
+
+# 2. Install dependencies
+yarn install
+
+# 3. Configure environment
+cp .env.example .env.local
+# Edit .env.local with your MongoDB credentials
+
+# 4. Start development server
+yarn dev
+
+# 5. Open browser
+open http://localhost:3000
+```
+
+### Development Commands
+
+```bash
+# Development
+yarn dev              # Start dev server with hot reload
+
+# Building
+yarn build            # Production build
+yarn start            # Serve production build
+
+# Code Quality
+yarn lint             # Run ESLint with auto-fix
+yarn tidy             # Format with Prettier
+
+# Testing
+yarn test             # Run Jest unit tests
+yarn test:watch       # Jest watch mode
+yarn e2e              # Run Playwright E2E tests
+
+# Content Management
+yarn upd              # Update frontmatter metadata
+```
+
+### Git Workflow
+
+**Branching Strategy:**
+- `main` - Production-ready code
+- `develop` - Integration branch
+- `feature/*` - Feature branches
+- `bugfix/*` - Bug fix branches
+- `hotfix/*` - Production hotfixes
+
+**Commit Convention:**
+```
+<type>(<scope>): <subject>
+
+Types: feat, fix, docs, style, refactor, test, chore
+Scope: component, page, api, etc.
+
+Example:
+feat(dashboard): add status filter dropdown
+fix(validator): handle timeout errors gracefully
+docs(architecture): update deployment section
+```
+
+---
+
+## Code Organization & Standards
+
+### Directory Structure Philosophy
+
+```
+src/
+├── app/              # Pages (co-located with routes)
+├── components/       # Reusable UI components
+├── lib/              # Core infrastructure (DB, utilities)
+├── models/           # Data schemas and types
+├── repositories/     # Data access layer
+├── actions/          # Server actions
+├── utilities/        # Pure helper functions
+├── specifications/   # OpenAPI specs (data, not code)
+├── e2e/              # End-to-end tests
+└── styles/           # Global styles and tokens
+```
+
+### Component Organization Pattern
+
+```
+components/
+├── Button/
+│   ├── Button.tsx          # Component implementation
+│   ├── Button.module.css   # Component styles
+│   └── __tests__/
+│       └── Button.test.tsx # Component tests
+├── Dashboard/
+│   ├── Dashboard.tsx
+│   ├── Dashboard.module.css
+│   ├── DashboardFilters.tsx
+│   ├── DashboardTable.tsx
+│   └── __tests__/
+```
+
+### TypeScript Standards
+
+**Type Safety:**
+```typescript
+// Use strict types, avoid 'any'
+const repo: ServiceRepository = new ServiceRepository()
+
+// Prefer interfaces for objects
+interface ServiceProps {
+  name: string
+  url: string
+}
+
+// Use Zod for runtime validation
+const schema = z.object({
+  name: z.string().min(1),
+  url: z.string().url(),
+})
+```
+
+**Naming Conventions:**
+- **Components** - PascalCase (e.g., `DashboardTable`)
+- **Files** - Match component name (e.g., `DashboardTable.tsx`)
+- **Utilities** - camelCase (e.g., `loadMarkdownContent`)
+- **Constants** - UPPER_SNAKE_CASE (e.g., `MONGODB_URI`)
+- **Types/Interfaces** - PascalCase (e.g., `ServiceDocument`)
+
+### CSS Standards
+
+**Design Tokens:**
+```css
+/* tokens.css - Single source of truth */
+:root {
+  --color-primary: #0066cc;
+  --spacing-unit: 0.5rem;
+  --font-family-base: 'Inter', sans-serif;
+  --breakpoint-mobile: 768px;
+}
+```
+
+**Module Pattern:**
+```css
+/* Component.module.css */
+.container {
+  display: flex;
+  gap: var(--spacing-unit);
+}
+
+.button {
+  background: var(--color-primary);
+}
+```
+
+---
+
+## API Integration
+
+### External API Services
+
+#### 1. **ORUK Validator Service**
+```typescript
+// Endpoint: process.env.VALIDATOR_ENDPOINT
+POST /api/validate
+{
+  "url": "https://api.example.com/services",
+  "version": "3.0"
+}
+
+Response:
+{
+  "valid": boolean,
+  "errors": [...],
+  "warnings": [...]
+}
+```
+
+#### 2. **Dashboard Details Service**
+```typescript
+// Endpoint: process.env.DASHBOARD_DETAILS_ENDPOINT
+GET /dashboard?id={serviceId}
+
+Response:
+{
+  "status": "up" | "down",
+  "lastChecked": "2025-01-09T10:00:00Z",
+  "responseTime": 150,
+  "validationStatus": "passed"
+}
+```
+
+#### 3. **GitHub API**
+```typescript
+// Using Octokit for GitHub App authentication
+const octokit = new Octokit({ authStrategy: createAppAuth, ... })
+
+// Create verification issue
+await octokit.rest.issues.create({
+  owner: 'OpenReferralUK',
+  repo: 'human-services',
+  title: `Service Verification: ${serviceName}`,
+  body: issueTemplate,
+  labels: ['verification', 'pending']
+})
+```
+
+---
+
+## Future Architecture Considerations
+
+### Potential Enhancements
+
+1. **Authentication & Authorization**
+   - User accounts for service providers
+   - Role-based access control (RBAC)
+   - OAuth integration for GitHub/Google
+
+2. **Real-Time Features**
+   - WebSocket integration for live dashboard updates
+   - Real-time validation feedback
+   - Collaborative editing
+
+3. **Advanced Search**
+   - Full-text search with Elasticsearch
+   - Faceted filtering
+   - Natural language queries
+
+4. **API Gateway**
+   - Centralized API management
+   - Rate limiting per user/organization
+   - API key management
+
+5. **Content Delivery**
+   - Multi-language support (i18n)
+   - Content versioning system
+   - Editorial workflow
+
+6. **Analytics & Reporting**
+   - Custom analytics dashboard
+   - Service health trends
+   - Adoption metrics
+
+7. **Microservices Architecture**
+   - Separate validator service
+   - Dedicated dashboard service
+   - Independent scaling
+
+---
+
+## Appendix
+
+### Key Dependencies
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| next | 16.0.7 | React framework |
+| react | 19.2.1 | UI library |
+| typescript | 5.9.3 | Type system |
+| mongodb | 7.0.0 | Database driver |
+| zod | 4.1.13 | Schema validation |
+| marked | 17.0.1 | Markdown parser |
+| jest | 30.2.0 | Testing framework |
+| playwright | 1.57.0 | E2E testing |
+| eslint | 9.39.1 | Code linting |
+
+### Configuration Files
+
+| File | Purpose |
+|------|---------|
+| next.config.ts | Next.js configuration |
+| tsconfig.json | TypeScript compiler options |
+| jest.config.ts | Jest testing configuration |
+| playwright.config.ts | Playwright E2E setup |
+| eslint.config.mjs | ESLint rules |
+| vercel.json | Deployment configuration |
+| package.json | Dependencies and scripts |
+
+### Environment Configuration
+
+See `.env.example` for full list of environment variables and their descriptions.
+
+### Related Documentation
+
+- [README.md](../README.md) - Project overview and quick start
+- [Managing Content](./managing_content.txt) - Content authoring guide
+- [Testing](./testing.txt) - Testing guidelines
+- [GitHub Integration](./github-verification.md) - GitHub App setup
+
+---
+
+**Document Version:** 1.0  
+**Last Updated:** January 9, 2025  
+**Maintainer:** TPXImpact Development Team
