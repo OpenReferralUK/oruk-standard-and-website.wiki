@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Open Referral UK (ORUK) platform is a modern, full-stack web application built with Next.js 16, React 19, and TypeScript. It serves as the primary resource hub for the Open Referral UK data standard, providing documentation, developer tools, validation services, and community resources.
+The Open Referral UK (ORUK) platform is a modern, full-stack web application built with Next.js 16, React 19, and TypeScript. It serves as the primary resource hub for the Open Referral UK data standard, providing documentation, developer tools, validation services, and community resources. The platform is an open standard that provides a consistent way to publish, find, and use community services data across the UK.
 
 **Key Objectives:**
 - Provide comprehensive documentation and resources for the ORUK standard
@@ -15,38 +15,44 @@ The Open Referral UK (ORUK) platform is a modern, full-stack web application bui
 ## Technology Stack
 
 ### Core Framework
-- **Next.js 16** - React framework with App Router architecture
+- **Next.js 16.1.2** - React framework with App Router architecture
   - Server Components for optimal performance
   - File-based routing system
   - Server Actions for data mutations
-  - Built-in API routes
-- **React 19** - Latest React with enhanced server component capabilities
-- **TypeScript 5.9** - Strict type checking for code quality and developer experience
+  - Built-in redirects and headers configuration
+  - Experimental HMR cache disabled for development
+- **React 19.2.3** - Latest React with enhanced server component capabilities
+- **TypeScript 5.9.3** - Strict type checking for code quality and developer experience
 
 ### Styling & UI
 - **CSS Modules** - Component-scoped styling with design tokens
 - **Design System** - Custom token-based design system (tokens.css)
 - **Inter Font** - Google Fonts integration for consistent typography
-- **React Icons** - Icon library for UI elements
+- **React Icons 5.5.0** - Icon library for UI elements
+- **Color Interpolate 2.0.0** - Color gradient generation utilities
 
 ### Data & Validation
-- **MongoDB 7.0** - Document database for service registry and dashboard data
-- **Zod 4.x** - Runtime schema validation and type safety
-- **gray-matter** - Frontmatter parsing for markdown content
-- **marked** - Markdown to HTML conversion
+- **MongoDB 7.0.0** - Document database for service registry and dashboard data
+- **Zod 4.3.5** - Runtime schema validation and type safety
+- **gray-matter 4.0.3** - Frontmatter parsing for markdown content
+- **marked 17.0.1** - Markdown to HTML conversion
+- **html-react-parser 5.2.11** - HTML string parsing for React components
 
 ### Developer Experience
-- **ESLint** - Code linting with Next.js configuration
-- **Prettier** - Code formatting
-- **Jest** - Unit testing framework with React Testing Library
-- **Playwright** - End-to-end testing across browsers
-- **TypeScript Compiler** - Strict mode for maximum type safety
+- **ESLint 9.39.2** - Code linting with Next.js configuration
+- **Prettier 3.8.0** - Code formatting
+- **Jest 30.2.0** - Unit testing framework with React Testing Library
+- **Playwright 1.57.0** - End-to-end testing across browsers
+- **TypeScript Compiler 5.9.3** - Strict mode for maximum type safety
+- **Husky 9.1.7** - Git hooks for pre-commit validation
+- **lint-staged 16.2.7** - Run linters on staged files
 
 ### Infrastructure & Deployment
 - **Vercel** - Serverless deployment platform with CI/CD
-- **Vercel Analytics** - Performance and usage monitoring
+- **Vercel Analytics 1.6.1** - Performance and usage monitoring
 - **GitHub** - Version control and issue tracking integration
-- **GitHub Apps API** - Automated issue creation for service verification
+- **Octokit 5.0.5** - GitHub REST API client
+- **@octokit/auth-app 8.1.2** - GitHub App authentication
 
 ---
 
@@ -92,6 +98,8 @@ Handles all user-facing interfaces and routing:
 - **Client Components** - Interactive UI elements (forms, modals, validators)
 - **Layout System** - Hierarchical layouts with shared navigation
 - **Component Library** - Reusable, composable UI components
+- **Toast Notifications** - react-hot-toast 2.6.0 for user feedback
+- **Cookie Management** - react-cookie 8.0.1 and react-cookie-consent 10.0.0
 
 **Key Components:**
 - `Header` - Global navigation with dynamic menu
@@ -100,6 +108,7 @@ Handles all user-facing interfaces and routing:
 - `Validator` - API validation interface
 - `Documentation` - Interactive API documentation viewer
 - `DataModel` - Schema visualization and explorer
+- `APIModel` - JSON visualization with @microlink/react-json-view 1.27.1
 
 #### 2. **Business Logic Layer** (`src/lib/`, `src/repositories/`, `src/models/`)
 Core application logic and data access:
@@ -323,9 +332,9 @@ lastUpdated: "2025-01-09"
 ```
 src/app/
 ├── layout.tsx                    # Root layout (wraps all pages)
-├── page.js                       # Homepage (/)
-├── not-found.js                  # 404 page
-├── actions.js                    # Server actions
+├── page.tsx                      # Homepage (/)
+├── not-found.tsx                 # 404 page
+├── actions.tsx                   # Server actions
 ├── [section]/                    # Dynamic catch-all routes
 │   └── page.js                   # Handles dynamic content pages
 ├── about/
@@ -341,13 +350,13 @@ src/app/
 │   └── [slug]/
 │       └── page.tsx              # /community/* pages
 ├── developers/
-│   ├── page.js                   # /developers
+│   ├── page.tsx                  # /developers
 │   ├── api/
 │   ├── dashboard/
 │   ├── validator/
 │   └── schemata/
 └── sitemap/
-    └── page.js                   # XML sitemap generation
+    └── page.tsx                  # XML sitemap generation
 ```
 
 ### Navigation Hierarchy
@@ -593,7 +602,42 @@ revalidatePath('/developers/dashboard')
 - **Environment Variables** - Secure configuration management
 - **Analytics** - Built-in performance monitoring
 
-**Deployment Configuration:**
+**Next.js Configuration:**
+```typescript
+// next.config.ts
+const nextConfig: NextConfig = {
+  typescript: {
+    tsconfigPath: './tsconfig.json'
+  },
+  experimental: {
+    serverComponentsHmrCache: false
+  },
+  images: {
+    dangerouslyAllowSVG: true,
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384]
+  },
+  redirects: async () => [
+    {
+      source: '/dashboard',
+      destination: '/developers/dashboard',
+      permanent: true
+    }
+  ],
+  headers: async () => [
+    {
+      source: '/specifications/:path*',
+      headers: [
+        { key: 'Content-Type', value: 'application/json' },
+        { key: 'Cache-Control', value: 'public, max-age=3600, immutable' }
+      ]
+    }
+  ]
+}
+```
+
+**Vercel Configuration:**
 ```json
 // vercel.json
 {
@@ -610,11 +654,15 @@ revalidatePath('/developers/dashboard')
 ### Build Process
 ```bash
 1. Install dependencies: yarn install
-2. Type checking: tsc --noEmit
-3. Linting: yarn lint
-4. Unit tests: yarn test:ci
-5. Build: yarn build
-6. Deploy: vercel deploy --prod
+2. Git hooks setup: yarn prepare (Husky)
+3. Type checking: yarn type-check (tsc --noEmit)
+4. Linting: yarn lint:check
+5. Unit tests: yarn test:ci
+6. Build: yarn build (next build)
+7. Deploy: vercel deploy --prod
+
+# Or use combined validation:
+yarn validate  # Runs lint, type-check, and test:ci
 ```
 
 ### Environment Variables
@@ -708,7 +756,8 @@ open http://localhost:3000
 
 ```bash
 # Development
-yarn dev              # Start dev server with hot reload
+yarn dev              # Start dev server with hot reload (NODE_OPTIONS=--no-webstorage)
+yarn dev:ci           # Start dev server without custom options
 
 # Building
 yarn build            # Production build
@@ -716,15 +765,23 @@ yarn start            # Serve production build
 
 # Code Quality
 yarn lint             # Run ESLint with auto-fix
+yarn lint:check       # Run ESLint without fixing
 yarn tidy             # Format with Prettier
+yarn type-check       # Run TypeScript compiler checks
+yarn validate         # Run lint, type-check, and tests
 
 # Testing
 yarn test             # Run Jest unit tests
 yarn test:watch       # Jest watch mode
+yarn test:ci          # Jest in CI mode
+yarn test:coverage    # Jest with coverage report
 yarn e2e              # Run Playwright E2E tests
 
 # Content Management
 yarn upd              # Update frontmatter metadata
+
+# Git Hooks
+yarn prepare          # Install Husky git hooks
 ```
 
 ### Git Workflow
@@ -787,7 +844,20 @@ components/
 ```
 
 ### TypeScript Standards
-
+**TypeScript Compiler Options:**
+```json
+{
+  "strict": true,
+  "noUncheckedIndexedAccess": true,
+  "noUnusedLocals": true,
+  "noUnusedParameters": true,
+  "noImplicitReturns": true,
+  "forceConsistentCasingInFileNames": true,
+  "target": "ES2020",
+  "module": "esnext",
+  "moduleResolution": "bundler"
+}
+```
 **Type Safety:**
 ```typescript
 // Use strict types, avoid 'any'
@@ -940,15 +1010,21 @@ await octokit.rest.issues.create({
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| next | 16.0.7 | React framework |
-| react | 19.2.1 | UI library |
+| next | 16.1.2 | React framework |
+| react | 19.2.3 | UI library |
+| react-dom | 19.2.3 | React DOM renderer |
 | typescript | 5.9.3 | Type system |
 | mongodb | 7.0.0 | Database driver |
-| zod | 4.1.13 | Schema validation |
+| zod | 4.3.5 | Schema validation |
 | marked | 17.0.1 | Markdown parser |
+| gray-matter | 4.0.3 | Frontmatter parser |
 | jest | 30.2.0 | Testing framework |
 | playwright | 1.57.0 | E2E testing |
-| eslint | 9.39.1 | Code linting |
+| eslint | 9.39.2 | Code linting |
+| prettier | 3.8.0 | Code formatter |
+| octokit | 5.0.5 | GitHub API client |
+| @vercel/analytics | 1.6.1 | Analytics |
+| uuid | 13.0.0 | UUID generation |
 
 ### Configuration Files
 
@@ -975,6 +1051,6 @@ See `.env.example` for full list of environment variables and their descriptions
 
 ---
 
-**Document Version:** 1.0  
-**Last Updated:** January 9, 2025  
+**Document Version:** 2.0  
+**Last Updated:** January 20, 2026  
 **Maintainer:** TPXImpact Development Team
