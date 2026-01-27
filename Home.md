@@ -1,61 +1,183 @@
-# MHCLG-ORUK (OpenReferralUK)
+# MHCLG-ORUK (OpenReferralUK) Wiki
 
-A quick, navigable home page for the MHCLG-ORUK project wiki.
+Welcome to the MHCLG-ORUK project wiki. This wiki provides developer documentation, guides, and reference materials for contributing to the Open Referral UK platform.
 
-## Overview
-MHCLG-ORUK (OpenReferralUK) is a repository that implements the Open Referral concepts for UK service directories. This project is a web application primarily written in JavaScript and TypeScript with CSS for styling.
+## 📖 About the Project
 
-Purpose:
-- Provide a discoverable, consistent directory of social, health and community support services using OpenReferral standards.
-- Provide tooling and UI to browse, import and manage service data for UK regions.
+MHCLG-ORUK (OpenReferralUK) is a repository that implements the Open Referral concepts for UK service directories. This project is a web application built with Next.js, React, and TypeScript, providing a discoverable, consistent directory of social, health and community support services using OpenReferral standards.
 
-Status: active development — check Issues and PRs for current work.
+**Status:** Active development — check [Issues](https://github.com/tpximpact/mhclg-oruk/issues) and [Pull Requests](https://github.com/tpximpact/mhclg-oruk/pulls) for current work.
 
-## Goals
-- Implement an OpenReferral-compatible data model for UK service directories.
-- Provide an easy local development environment and deployment instructions.
-- Maintain clear contribution guidelines and code quality through tests and linters.
-- Make data import/export workflows reproducible and auditable.
+## 🎯 Project Goals
 
-## Quick links
-- Developer Onboarding Guide: https://github.com/tpximpact/mhclg-oruk/wiki/Developer-Onboarding-Guide
-- Contributing: https://github.com/tpximpact/mhclg-oruk/wiki/Contributing
-- Architecture: https://github.com/tpximpact/mhclg-oruk/wiki/Architecture
-- API / Data model: https://github.com/tpximpact/mhclg-oruk/wiki/API
-- Data import & sync: https://github.com/tpximpact/mhclg-oruk/wiki/Data-import
-- Deployment: https://github.com/tpximpact/mhclg-oruk/wiki/Deployment
-- Roadmap: https://github.com/tpximpact/mhclg-oruk/wiki/Roadmap
-- FAQ: https://github.com/tpximpact/mhclg-oruk/wiki/FAQ
-- About / Team: https://github.com/tpximpact/mhclg-oruk/wiki/About
-- Developers: https://github.com/tpximpact/mhclg-oruk/wiki/Developers
+- Implement an OpenReferral-compatible data model for UK service directories
+- Provide an easy local development environment and deployment instructions
+- Maintain clear contribution guidelines and code quality through tests and linters
+- Make data import/export workflows reproducible and auditable
 
-## Repository links
+## 📚 Documentation
 
-- Issues: https://github.com/tpximpact/mhclg-oruk/issues
-- Pull requests: https://github.com/tpximpact/mhclg-oruk/pulls
-- Releases: https://github.com/tpximpact/mhclg-oruk/releases
-- Repository: https://github.com/tpximpact/mhclg-oruk
+### Main Repository Documentation
 
-## Tech stack (at-a-glance)
+The primary technical documentation is maintained in the main repository's `docs/` folder:
 
-- JavaScript: 44.9% | TypeScript: 37.2% | CSS: 17.9%
-- Next.js, React, MongoDB, Jest, Playwright
+- **[README.md](https://github.com/tpximpact/mhclg-oruk/blob/main/README.md)** - Project overview, quick start, and getting started guide
+- **[ARCHITECTURE.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/ARCHITECTURE.md)** - Current technical architecture and design decisions
+- **[CI-CD.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/CI-CD.md)** - Continuous integration and deployment pipeline
+- **[IMPROVEMENTS.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/IMPROVEMENTS.md)** - Recent improvements and enhancements
+- **[README.docker.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/README.docker.md)** - Docker development environment
+- **[Legacy Documentation](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/legacy-documentation-and-design-decisions.md)** - Archived wiki pages (Architecture, Requirements, Strategy, Workplan)
 
-Primary runtime/build tooling and frameworks may be found in package.json — consult that file for exact scripts and dependencies.
+### Active Wiki Pages
 
-## Contributing (summary)
-- Fork the repo, create a feature branch, open a PR against the main branch.
-- Follow code style and commit message conventions (see CONTRIBUTING page when added).
-- Include tests for new features or bug fixes.
-- Link PRs to issues when appropriate and provide a clear description of changes and rationale.
+#### Developer Resources
 
-## Reporting issues & support
-- Open a GitHub issue for bugs, feature requests or data problems: https://github.com/tpximpact/mhclg-oruk/issues
-- For urgent matters, mention maintainers in the issue or open a discussion if enabled.
+- **[Developer Onboarding Guide](https://github.com/tpximpact/mhclg-oruk/wiki/Developer-Onboarding-Guide)** - Get started with development
+- **[Development Setup](https://github.com/tpximpact/mhclg-oruk/wiki/Development-Setup)** - Setting up your local environment
+- **[Testing Guide](https://github.com/tpximpact/mhclg-oruk/wiki/Testing-Guide)** - Testing practices and guidelines
+- **[Testing GitHub Integration](https://github.com/tpximpact/mhclg-oruk/wiki/Testing-GitHub-Integration)** - GitHub integration testing
 
-## License & legal
-See the repository LICENSE file for terms. Ensure any imported datasets are used according to their licences and attribution requirements.
+#### Technical Guides
 
-## Contact / Maintainers
-Primary repo: https://github.com/tpximpact/mhclg-oruk
-Create issues or PRs to engage contributors. For private communication, contact maintainers directly.
+- **[Managing Content](https://github.com/tpximpact/mhclg-oruk/wiki/Managing-Content)** - Content management and markdown usage
+- **[Subdomain Routing](https://github.com/tpximpact/mhclg-oruk/wiki/Subdomain-Routing)** - Subdomain configuration and routing
+- **[GitHub Issue Creation for Service Verification](https://github.com/tpximpact/mhclg-oruk/wiki/GitHub-Issue-Creation-for-Service-Verification)** - Automated issue creation workflow
+
+#### Accessibility
+
+- **[A11y](https://github.com/tpximpact/mhclg-oruk/wiki/A11y)** - Accessibility guidelines and testing
+
+## 🚀 Quick Start
+
+### For Users
+
+Visit the live site: **[openreferraluk.org](https://openreferraluk.org)**
+
+### For Developers
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/tpximpact/mhclg-oruk.git
+cd mhclg-oruk
+
+# 2. Install dependencies
+yarn install
+
+# 3. Set up environment variables
+cp .env.example .env.local
+# Edit .env.local with your configuration
+
+# 4. Start development server
+yarn dev
+
+# 5. Open in browser
+open http://localhost:3000
+```
+
+For detailed setup instructions, see the [Development Setup](https://github.com/tpximpact/mhclg-oruk/wiki/Development-Setup) page.
+
+## 🛠️ Tech Stack
+
+- **JavaScript**: 44.9% | **TypeScript**: 37.2% | **CSS**: 17.9%
+- **Framework**: Next.js 16.1.2 with React 19.2.3
+- **Database**: MongoDB 7.0.0
+- **Testing**: Jest 30.2.0, Playwright 1.57.0
+- **Deployment**: Vercel with CI/CD
+- **Version Control**: Git with Husky pre-commit hooks
+
+For the complete dependency list, see [package.json](https://github.com/tpximpact/mhclg-oruk/blob/main/package.json).
+
+## 🤝 Contributing
+
+We welcome contributions! Here's how to get involved:
+
+1. **Fork the repository** and create a feature branch
+2. **Follow code style** and commit message conventions
+3. **Include tests** for new features or bug fixes
+4. **Open a Pull Request** against the `main` branch with a clear description
+5. **Link to issues** when appropriate
+
+For detailed contribution guidelines, see the [Developer Onboarding Guide](https://github.com/tpximpact/mhclg-oruk/wiki/Developer-Onboarding-Guide).
+
+### Development Workflow
+
+```bash
+# Code quality checks
+yarn lint              # Lint and auto-fix
+yarn type-check        # TypeScript validation
+yarn validate          # Run all checks (lint + types + tests)
+
+# Testing
+yarn test              # Unit tests
+yarn test:coverage     # Coverage report
+yarn e2e               # End-to-end tests
+
+# Building
+yarn build             # Production build
+yarn start             # Serve production build
+```
+
+## 🔗 Important Links
+
+### Project Resources
+
+- **Repository**: [github.com/tpximpact/mhclg-oruk](https://github.com/tpximpact/mhclg-oruk)
+- **Issues**: [github.com/tpximpact/mhclg-oruk/issues](https://github.com/tpximpact/mhclg-oruk/issues)
+- **Pull Requests**: [github.com/tpximpact/mhclg-oruk/pulls](https://github.com/tpximpact/mhclg-oruk/pulls)
+- **Releases**: [github.com/tpximpact/mhclg-oruk/releases](https://github.com/tpximpact/mhclg-oruk/releases)
+- **Actions (CI/CD)**: [github.com/tpximpact/mhclg-oruk/actions](https://github.com/tpximpact/mhclg-oruk/actions)
+
+### Live Sites
+
+- **Production**: [openreferraluk.org](https://openreferraluk.org)
+- **Staging**: [staging.openreferraluk.org](https://staging.openreferraluk.org)
+
+### External Services
+
+- **Dashboard**: [openreferraluk.org/developers/dashboard](https://openreferraluk.org/developers/dashboard)
+- **Validator**: [openreferraluk.org/developers/validator](https://openreferraluk.org/developers/validator)
+- **API Documentation**: [openreferraluk.org/developers/api](https://openreferraluk.org/developers/api)
+
+## 📋 Archived Documentation
+
+The following wiki pages have been consolidated into the main repository for better version control:
+
+- **Architecture** → Moved to [docs/legacy-documentation-and-design-decisions.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/legacy-documentation-and-design-decisions.md)
+- **Requirements** → Moved to [docs/legacy-documentation-and-design-decisions.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/legacy-documentation-and-design-decisions.md)
+- **Strategy** → Moved to [docs/legacy-documentation-and-design-decisions.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/legacy-documentation-and-design-decisions.md)
+- **Workplan** → Moved to [docs/legacy-documentation-and-design-decisions.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/legacy-documentation-and-design-decisions.md)
+
+For current architecture and technical decisions, see [ARCHITECTURE.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/ARCHITECTURE.md).
+
+## 🐛 Reporting Issues & Support
+
+- **Bugs & Feature Requests**: Open a [GitHub issue](https://github.com/tpximpact/mhclg-oruk/issues/new)
+- **Security Issues**: Report privately to the maintainers
+- **Questions**: Use GitHub Discussions or mention maintainers in issues
+
+## 📄 License
+
+This project uses dual licensing:
+
+- **Content & Documentation**: [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)
+- **Source Code**: [BSD 3-Clause License](https://github.com/tpximpact/mhclg-oruk/blob/main/LICENSE)
+
+See the [LICENSE](https://github.com/tpximpact/mhclg-oruk/blob/main/LICENSE) file for complete terms.
+
+## 👥 Contact / Maintainers
+
+- **Primary Repo**: [github.com/tpximpact/mhclg-oruk](https://github.com/tpximpact/mhclg-oruk)
+- **Issues & PRs**: Best way to engage with contributors
+- **Private Contact**: Reach out to maintainers directly for sensitive matters
+
+---
+
+### 📝 Clone this wiki locally
+
+```bash
+git clone https://github.com/tpximpact/mhclg-oruk.wiki.git
+```
+
+---
+
+*Last updated: January 28, 2026*
