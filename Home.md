@@ -17,18 +17,9 @@ MHCLG-ORUK (OpenReferralUK) is a repository that implements the Open Referral co
 
 ## 📚 Documentation
 
-### Main Repository Documentation
+**The primary technical documentation is maintained on this wiki.** Navigate the pages below or use the sidebar to explore all available documentation.
 
-The primary technical documentation is maintained in the main repository's `docs/` folder:
-
-- **[README.md](https://github.com/tpximpact/mhclg-oruk/blob/main/README.md)** - Project overview, quick start, and getting started guide
-- **[ARCHITECTURE.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/ARCHITECTURE.md)** - Current technical architecture and design decisions
-- **[CI-CD.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/CI-CD.md)** - Continuous integration and deployment pipeline
-- **[IMPROVEMENTS.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/IMPROVEMENTS.md)** - Recent improvements and enhancements
-- **[README.docker.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/README.docker.md)** - Docker development environment
-- **[Legacy Documentation](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/legacy-documentation-and-design-decisions.md)** - Archived wiki pages (Architecture, Requirements, Strategy, Workplan)
-
-### Active Wiki Pages
+### Core Documentation
 
 #### Developer Resources
 
@@ -139,16 +130,13 @@ yarn start             # Serve production build
 - **Validator**: [openreferraluk.org/developers/validator](https://openreferraluk.org/developers/validator)
 - **API Documentation**: [openreferraluk.org/developers/api](https://openreferraluk.org/developers/api)
 
-## 📋 Archived Documentation
+## 📋 Additional Resources
 
-The following wiki pages have been consolidated into the main repository for better version control:
+For quick reference, the main repository also contains:
 
-- **Architecture** → Moved to [docs/legacy-documentation-and-design-decisions.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/legacy-documentation-and-design-decisions.md)
-- **Requirements** → Moved to [docs/legacy-documentation-and-design-decisions.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/legacy-documentation-and-design-decisions.md)
-- **Strategy** → Moved to [docs/legacy-documentation-and-design-decisions.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/legacy-documentation-and-design-decisions.md)
-- **Workplan** → Moved to [docs/legacy-documentation-and-design-decisions.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/legacy-documentation-and-design-decisions.md)
-
-For current architecture and technical decisions, see [ARCHITECTURE.md](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/ARCHITECTURE.md).
+- **[README.md](https://github.com/tpximpact/mhclg-oruk/blob/main/README.md)** - Project overview, quick start, and getting started guide
+- **[package.json](https://github.com/tpximpact/mhclg-oruk/blob/main/package.json)** - Complete dependency list and available scripts
+- **[Legacy Documentation](https://github.com/tpximpact/mhclg-oruk/blob/main/docs/legacy-documentation-and-design-decisions.md)** - Archived historical documentation
 
 ## 🐛 Reporting Issues & Support
 
