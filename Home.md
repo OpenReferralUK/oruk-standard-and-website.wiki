@@ -79,9 +79,10 @@ For detailed setup instructions, see the [Development Setup](https://github.com/
 ## 🛠️ Tech Stack
 
 - **JavaScript**: 44.9% | **TypeScript**: 37.2% | **CSS**: 17.9%
-- **Framework**: Next.js 16.1.2 with React 19.2.3
+- **Framework**: Next.js 16.1.6 with React 19.2.4
 - **Database**: MongoDB 7.0.0
-- **Testing**: Jest 30.2.0, Playwright 1.57.0
+- **Schema Validation**: Zod 4.3.6
+- **Testing**: Jest 30, Playwright 1.58
 - **Deployment**: Vercel with CI/CD
 - **Version Control**: Git with Husky pre-commit hooks
 
