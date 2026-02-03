@@ -16,17 +16,17 @@ Together these provide a robust, flexible, powerful and highly reconfigurable co
 
 In what follows, we describe some simple editing workflows, but the full power and flexibility of git and github are available, and in general, the more the team knows about each, the more options become available.
 
-Users can be enrolled and given authoring permissions using the regular github interface. At time of writing, this can be found at https://github.com/tpximpact/mhclg-oruk/settings/access. With access, authors may use all the usual git techniques to edit content.
+Users can be enrolled and given authoring permissions using the regular github interface. At time of writing, this can be found at https://github.com/tpximpact/oruk-standard-and-website/settings/access. With access, authors may use all the usual git techniques to edit content.
 
 ## How to Edit Content: "Easy" Level
 
 With zero requirements for git skills or specialist software of any kind, content can be edited online, in-browser using github's regular file editing interface.
 
-1. **Open the repository** https://github.com/tpximpact/mhclg-oruk in your preferred browser
+1. **Open the repository** https://github.com/tpximpact/oruk-standard-and-website in your preferred browser
 
 2. **Navigate to the file** you wish to edit using the file browser. By default you'll be editing the main branch so your changes will be published as soon as they are saved - if you'd prefer to make a draft, you'll need to read up on how to make and edit branches.
 
-3. **Click the edit button** - Once you've located the file you'd like to update - let's say e.g. https://github.com/tpximpact/mhclg-oruk/blob/main/content/about/10-what.md - all you need do is click the small pencil icon in the top right toolbar, and you will be in a text editor.
+3. **Click the edit button** - Once you've located the file you'd like to update - let's say e.g. https://github.com/tpximpact/oruk-standard-and-website/blob/main/content/about/10-what.md - all you need do is click the small pencil icon in the top right toolbar, and you will be in a text editor.
 
 4. **Edit using Markdown** - Our content is formatted using Markdown. More on that below. You can preview your work in progress by toggling between the 'edit' and 'preview' tabs.
 
@@ -119,7 +119,7 @@ Creating new pages in these special sections requires a developer. It's easy, bu
 ## Home Page
 
 The home page is more complicated so content is defined - and can be edited - in a json file:
-https://github.com/tpximpact/mhclg-oruk/blob/main/content/home/index.json
+https://github.com/tpximpact/oruk-standard-and-website/blob/main/content/home/index.json
 
 JSON is just as easy to edit as markdown, but some additional care is required, as it is possible to introduce syntax errors which will prevent the content working as intended. An editor with syntax colouring is very helpful here, but there are also online JSON validators which will allow you to double check your work.
 
@@ -128,7 +128,7 @@ JSON is just as easy to edit as markdown, but some additional care is required, 
 ## Site Structure
 
 The overall structure of the site is defined in:
-https://github.com/tpximpact/mhclg-oruk/blob/main/content/sitemap.json
+https://github.com/tpximpact/oruk-standard-and-website/blob/main/content/sitemap.json
 
 It is possible to use this file quite radically to restructure the site - for instance you could make new dynamic sections (subject to also making an equivalent change in `/src/app`) but this sort of advanced work is best considered a developer task. Editing this file on a routine basis is not required and should be restricted to maintaining section names etc. It is possible to cause significant breakage by ambitious editing of this file - caveat emptor!
 
@@ -142,7 +142,7 @@ As future versions of the specification are an unknown quantity, the site cannot
 
 New specification documents can be uploaded to `/src/specifications` and should automatically propagate through to the developer documentation pages. In practice, this will require manual checking - it cannot be automated as defects may be visual - and may require modification of the existing api and schemata pages if the structure has changed significantly.
 
-**Note:** The changelog page is NOT automatically generated. This must be maintained manually by editing https://github.com/tpximpact/mhclg-oruk/blob/main/content/developers/changelog/data.json. In the event that future versions of the specification are issued containing substantive changes, this page may require an overhaul - for evident reasons this is hard to anticipate.
+**Note:** The changelog page is NOT automatically generated. This must be maintained manually by editing https://github.com/tpximpact/oruk-standard-and-website/blob/main/content/developers/changelog/data.json. In the event that future versions of the specification are issued containing substantive changes, this page may require an overhaul - for evident reasons this is hard to anticipate.
 
 ---
 
