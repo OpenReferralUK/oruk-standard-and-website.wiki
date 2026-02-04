@@ -30,7 +30,7 @@ ORUK Standard and Website is a repository that implements the Open Referral conc
 
 #### Technical Guides
 
-- **[Managing Content](https://github.com/tpximpact/oruk-standard-and-website/wiki/Managing-Content)** - Content management and markdown usage
+- **[Managing Website Content](https://github.com/tpximpact/oruk-standard-and-website/wiki/Managing-Website-Content)** - Content management and markdown usage
 - **[Subdomain Routing](https://github.com/tpximpact/oruk-standard-and-website/wiki/Subdomain-Routing)** - Subdomain configuration and routing
 - **[GitHub Issue Creation for Service Verification](https://github.com/tpximpact/oruk-standard-and-website/wiki/GitHub-Issue-Creation-for-Service-Verification)** - Automated issue creation workflow
 
@@ -169,4 +169,4 @@ git clone https://github.com/tpximpact/oruk-standard-and-website.wiki.git
 
 ---
 
-*Last updated: January 28, 2026*
+*Last updated: February 04, 2026*
