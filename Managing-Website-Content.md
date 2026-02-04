@@ -316,3 +316,7 @@ New specification documents can be uploaded to `/src/specifications` and should 
 - Page renders without content: Check the Markdown file path and extension.
 - Missing “next/previous” in dynamic sections: Ensure files are numbered and include title in frontmatter.
 - Date not updated: Run the frontmatter updater script and re-check the modified field.
+
+---
+
+*Last updated: February 04, 2026*
