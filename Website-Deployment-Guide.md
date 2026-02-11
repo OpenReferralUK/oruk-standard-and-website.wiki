@@ -479,6 +479,7 @@ Branch pattern: `main`
 - Dismiss stale approvals → Yes
 - Require status checks to pass before merging → Yes  
   Required checks:
+  - `staging-to-main-only`
   - `build-and-test`
   - `code-quality`
   - `security-scan`
