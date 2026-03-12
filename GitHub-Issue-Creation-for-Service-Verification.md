@@ -18,8 +18,8 @@ GITHUB_APP_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----
 -----END RSA PRIVATE KEY-----"
 
 # Repository Configuration
-GITHUB_REPO_OWNER=             # e.g., "tpximpact" or "OpenReferralUK"
-GITHUB_REPO_NAME=              # e.g., "oruk-standard-and-website" or "human-services"
+GITHUB_REPO_OWNER=             # e.g., "OpenReferralUK"
+GITHUB_REPO_NAME=              # e.g., "oruk-standard-and-website"
 GITHUB_ISSUE_ASSIGNEES=        # Comma-separated list (optional)
 
 # Base URL for the application (used in GitHub issue links)

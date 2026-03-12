@@ -18,7 +18,7 @@ Together these provide a robust, flexible, powerful and highly reconfigurable co
 
 ## Security
 
-Users can be enrolled and given authoring permissions using the regular github interface. At time of writing, this can be found at https://github.com/tpximpact/oruk-standard-and-website/settings/access. With access, authors may use all the usual git techniques to edit content.
+Users can be enrolled and given authoring permissions using the regular github interface. At time of writing, this can be found at https://github.com/OpenReferralUK/oruk-standard-and-website/settings/access. With access, authors may use all the usual git techniques to edit content.
 
 ## Content architecture (high level)
 
@@ -114,13 +114,13 @@ Edit content/home/index.json:
 
 With zero requirements for git skills or specialist software of any kind, content can be edited online, in-browser using github's regular file editing interface.
 
-1. **Open the repository** https://github.com/tpximpact/oruk-standard-and-website in your preferred browser
+1. **Open the repository** https://github.com/OpenReferralUK/oruk-standard-and-website in your preferred browser
 
 2. **Switch to the staging branch** - Click the branch dropdown (default shows "main") and select `staging`
 
 3. **Navigate to the file** you wish to edit using the file browser
 
-4. **Click the edit button** - Once you've located the file you'd like to update - let's say e.g. https://github.com/tpximpact/oruk-standard-and-website/blob/staging/content/about/10-what.md - click the small pencil icon in the top right toolbar
+4. **Click the edit button** - Once you've located the file you'd like to update - let's say e.g. https://github.com/OpenReferralUK/oruk-standard-and-website/blob/staging/content/about/10-what.md - click the small pencil icon in the top right toolbar
 
 5. **Edit using Markdown** - Our content is formatted using Markdown. More on that below. You can preview your work in progress by toggling between the 'edit' and 'preview' tabs.
 
@@ -263,7 +263,7 @@ Creating new pages in these special sections requires a developer. It's easy, bu
 ## Home Page
 
 The home page is more complicated so content is defined - and can be edited - in a json file:
-https://github.com/tpximpact/oruk-standard-and-website/blob/main/content/home/index.json
+https://github.com/OpenReferralUK/oruk-standard-and-website/blob/main/content/home/index.json
 
 JSON is just as easy to edit as markdown, but some additional care is required, as it is possible to introduce syntax errors which will prevent the content working as intended. An editor with syntax colouring is very helpful here, but there are also online JSON validators which will allow you to double check your work.
 
@@ -272,7 +272,7 @@ JSON is just as easy to edit as markdown, but some additional care is required, 
 ## Site Structure
 
 The overall structure of the site is defined in:
-https://github.com/tpximpact/oruk-standard-and-website/blob/main/content/sitemap.json
+https://github.com/OpenReferralUK/oruk-standard-and-website/blob/main/content/sitemap.json
 
 It is possible to use this file quite radically to restructure the site - for instance you could make new dynamic sections (subject to also making an equivalent change in `/src/app`) but this sort of advanced work is best considered a developer task. Editing this file on a routine basis is not required and should be restricted to maintaining section names etc. It is possible to cause significant breakage by ambitious editing of this file - caveat emptor!
 
@@ -286,7 +286,7 @@ As future versions of the specification are an unknown quantity, the site cannot
 
 New specification documents can be uploaded to `/src/specifications` and should automatically propagate through to the developer documentation pages. In practice, this will require manual checking - it cannot be automated as defects may be visual - and may require modification of the existing api and schemata pages if the structure has changed significantly.
 
-**Note:** The changelog page is NOT automatically generated. This must be maintained manually by editing https://github.com/tpximpact/oruk-standard-and-website/blob/main/content/developers/changelog/data.json. In the event that future versions of the specification are issued containing substantive changes, this page may require an overhaul - for evident reasons this is hard to anticipate.
+**Note:** The changelog page is NOT automatically generated. This must be maintained manually by editing https://github.com/OpenReferralUK/oruk-standard-and-website/blob/main/content/developers/changelog/data.json. In the event that future versions of the specification are issued containing substantive changes, this page may require an overhaul - for evident reasons this is hard to anticipate.
 
 ---
 
@@ -316,7 +316,3 @@ New specification documents can be uploaded to `/src/specifications` and should 
 - Page renders without content: Check the Markdown file path and extension.
 - Missing “next/previous” in dynamic sections: Ensure files are numbered and include title in frontmatter.
 - Date not updated: Run the frontmatter updater script and re-check the modified field.
-
----
-
-*Last updated: February 04, 2026*

@@ -16,16 +16,31 @@ This creates a strict promotion path: feature → staging (test) → main (produ
 
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [MongoDB Atlas Setup](#mongodb-atlas-setup)
-3. [Vercel Dashboard Configuration](#vercel-dashboard-configuration)
-4. [Required Environment Variables](#required-environment-variables)
-5. [GitHub Branch Strategy & Environments](#github-branch-strategy--environments)
-6. [Automated CI/CD with Vercel](#automated-cicd-with-vercel)
-7. [GitHub Actions for Code Quality & Security](#github-actions-for-code-quality--security)
-8. [Recommended Branch Protection Rule Configuration](#recommended-branch-protection-rule-configuration)
-9. [Post-Deployment Verification](#post-deployment-verification)
-10. [Troubleshooting](#troubleshooting)
+- [Website Deployment Guide](#website-deployment-guide)
+  - [Table of Contents](#table-of-contents)
+  - [Overview](#overview)
+    - [What This Guide Covers](#what-this-guide-covers)
+  - [MongoDB Atlas Setup](#mongodb-atlas-setup)
+    - [Step 1: Create a Project and Cluster](#step-1-create-a-project-and-cluster)
+    - [Step 2: Configure Network Security](#step-2-configure-network-security)
+    - [Step 3: Database User \& Connectivity](#step-3-database-user--connectivity)
+  - [Vercel Dashboard Configuration](#vercel-dashboard-configuration)
+    - [Step 1: Create / Link Project](#step-1-create--link-project)
+    - [Step 2: Git Integration](#step-2-git-integration)
+    - [Step 3: Domain Configuration](#step-3-domain-configuration)
+  - [Required Environment Variables](#required-environment-variables)
+    - [GitHub Issue Creation for Service Registration](#github-issue-creation-for-service-registration)
+  - [GitHub Branch Strategy \& Environments](#github-branch-strategy--environments)
+  - [Automated CI/CD with Vercel](#automated-cicd-with-vercel)
+  - [GitHub Actions for Code Quality \& Security](#github-actions-for-code-quality--security)
+  - [Recommended Branch Protection Rule Configuration](#recommended-branch-protection-rule-configuration)
+    - [Rule for `main` (Production)](#rule-for-main-production)
+    - [Rule for `staging`](#rule-for-staging)
+  - [Post-Deployment Verification](#post-deployment-verification)
+  - [Troubleshooting](#troubleshooting)
+    - [Vercel](#vercel)
+    - [Database](#database)
+    - [GitHub Actions / Protection](#github-actions--protection)
 
 ---
 
@@ -85,7 +100,7 @@ Save separate strings for staging (`oruk-staging`) and production (`oruk-prod`).
 
 1. Log in to [Vercel Dashboard](https://vercel.com/dashboard).
 2. **Add New** → **Project**.
-3. Import GitHub repo: `tpximpact/oruk-standard-and-website`.
+3. Import GitHub repo: `OpenReferralUK/oruk-standard-and-website`.
 4. Framework Preset: **Next.js** (auto-detected).
 5. Leave build settings as default:
    - Build Command: `yarn build` (or leave blank)
@@ -126,7 +141,7 @@ Add in Vercel dashboard — separate scopes for **Production** and **Preview**.
 | `GITHUB_CLIENT_ID`           | GitHub App Client ID                             |
 | `GITHUB_APP_PRIVATE_KEY`     | PEM private key (as multiline string)            |
 | `GITHUB_INSTALLATION_ID`     | Installation ID of the GitHub App                |
-| `GITHUB_REPO_OWNER`          | Repository owner (e.g. `tpximpact`)              |
+| `GITHUB_REPO_OWNER`          | Repository owner (e.g. `OpenReferralUK`)         |
 | `GITHUB_REPO_NAME`           | Repository name (e.g. `oruk-standard-and-website`) |
 | `GITHUB_ISSUE_ASSIGNEES`     | Comma-separated usernames to assign issues to    |
 

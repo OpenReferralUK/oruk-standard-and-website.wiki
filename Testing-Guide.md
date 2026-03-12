@@ -96,24 +96,24 @@ PORT=3000
 
 ---
 
-## Unit Testing with Jest
+## Unit Testing with Vitest
 
 ### Current Status
 
-The project has unit test coverage for critical data layer components using Jest and mocked dependencies. Current test coverage includes:
+The project has unit test coverage for critical data layer components using Vitest and mocked dependencies. Current test coverage includes:
 
 - **Service Models** (`/src/models/__tests__/service.spec.ts`) - Zod schema validation for service data
 - **Service Repository** (`/src/repositories/__tests__/service-repository.spec.ts`) - Database operations with mocked MongoDB
 - **GitHub Service** (`/src/lib/__tests__/github-service.test.ts`) - GitHub integration for issue creation
 
-### Jest Configuration
+### Vitest Configuration
 
-Unit tests are configured via [jest.config.ts](../jest.config.ts):
+Unit tests are configured via [vitest.config.ts](../vitest.config.ts):
 
 - **Test Environment**: jsdom for React component testing
-- **TypeScript Support**: Via `ts-jest` transformer
+- **TypeScript Support**: Native TypeScript support
 - **Path Aliases**: `@/` mapped to `src/` directory
-- **Test Exclusions**: E2E tests excluded from Jest runs
+- **Test Exclusions**: E2E tests excluded from Vitest runs
 
 ### Running Unit Tests
 
@@ -124,7 +124,14 @@ yarn test
 # Run tests in watch mode (during development)
 yarn test:watch
 
-# RuExisting Unit Test Coverage
+# Run tests in CI mode
+yarn test:ci
+
+# Run tests with coverage
+yarn test:coverage
+```
+
+### Existing Unit Test Coverage
 
 #### Service Model Tests (`service.spec.ts`)
 Tests Zod schema validation for:
@@ -281,9 +288,9 @@ The testing landscape has evolved significantly since project inception. The fol
 - Verify network connectivity to external test services
 - Check that dev server starts successfully with test configuration
 
-**Jest Cannot Find Modules**
-- Verify `moduleNameMapper` in `jest.config.ts` is correct
-- Ensure TypeScript paths in `tsconfig.json` align with Jest config
+**Vitest Cannot Find Modules**
+- Verify `alias` in `vitest.config.ts` is correct
+- Ensure TypeScript paths in `tsconfig.json` align with Vitest config
 - Check that `@/` alias resolves to `src/` directory
 
 **Storybook Won't Start**
@@ -296,7 +303,7 @@ The testing landscape has evolved significantly since project inception. The fol
 ## Additional Resources
 
 - [Playwright Documentation](https://playwright.dev/docs/intro)
-- [Jest Documentation](https://jestjs.io/docs/getting-started)
+- [Vitest Documentation](https://vitest.dev/guide/)
 - [Storybook Documentation](https://storybook.js.org/docs)
 - [Next.js Testing Documentation](https://nextjs.org/docs/app/building-your-application/testing)
 - [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
@@ -313,4 +320,4 @@ When adding new features:
 4. **Update this guide** with any new testing patterns or configurations
 5. **Test against development environment** before submitting pull requests
 
-For questions or improvements to testing strategy, open an issue on the [GitHub repository](https://github.com/tpximpact/oruk-standard-and-website/issues).
+For questions or improvements to testing strategy, open an issue on the [GitHub repository](https://github.com/OpenReferralUK/oruk-standard-and-website/issues).

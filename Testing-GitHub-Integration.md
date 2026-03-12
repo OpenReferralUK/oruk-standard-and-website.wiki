@@ -1,421 +1,323 @@
-# Testing GitHub Integration
-
-> **Important**: Always test GitHub integration against a **development environment** or **staging environment**. Never perform testing against the production environment to avoid creating unwanted issues and database entries.
+# Testing Guide
 
 ## Overview
 
-This document describes how to test the GitHub integration feature that automatically creates verification issues when new services are registered in the Open Referral UK (ORUK) system.
+This project uses a comprehensive testing strategy aligned with Next.js best practices as of August 2024. Our quality assurance approach prioritises **End-to-End (E2E) testing** using [Playwright](https://playwright.dev), with infrastructure in place for unit testing and visual component testing.
 
-## Prerequisites
+**⚠️ Important**: All testing should be performed against **development environments** or **staging environments**, never against production.
 
-Before testing, ensure you have:
+---
 
-1. A GitHub App configured with appropriate permissions
-2. Access to a development or staging database (MongoDB)
-3. Node.js and npm/yarn installed
-4. The repository cloned locally
+## End-to-End (E2E) Testing with Playwright
 
-## Environment Setup
+### Test Coverage
 
-### Required Environment Variables
+We maintain near-complete page coverage for E2E testing, covering:
 
-The implementation uses **GitHub App authentication** (not personal access tokens). Set up the following environment variables in your `.env.local` file for local development or `.env.test` for test environments:
+- **Validator functionality** - Testing ORUK compliance checking with both pass and fail scenarios
+- **Dashboard and Directory** - Testing service feed monitoring and directory navigation
+- **Content Pages** - All static content pages defined in the sitemap
+- **Dynamic Sections** - Programmatically generated pages from markdown content
 
-```env
-# GitHub App Configuration
-GITHUB_APP_ID=123456                    # Your GitHub App ID
-GITHUB_INSTALLATION_ID=12345678         # Installation ID for the app
-GITHUB_APP_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----
-MIIEpAIBAAKCAQEAzvV7q...
------END RSA PRIVATE KEY-----"          # GitHub App Private Key (multi-line)
-
-# Repository Configuration
-GITHUB_REPO_OWNER=tpximpact              # Repository owner
-GITHUB_REPO_NAME=oruk-standard-and-website              # Repository name
-GITHUB_ISSUE_ASSIGNEES=username1,username2  # (Optional) Comma-separated list
-
-# Application URL
-NEXTAUTH_URL=http://localhost:3000       # Base URL for development
-
-# Database Configuration (use test/staging database)
-MONGODB_URI=mongodb://localhost:27017    # Development/staging database URI
-MONGODB_DB=oruk-test                     # Use a test database name
-```
-
-### GitHub App Setup
-
-If you don't have a GitHub App configured:
-
-1. Go to your GitHub organization settings > Developer settings > GitHub Apps
-2. Create a new GitHub App with the following permissions:
-   - Repository permissions: **Issues** (Read & Write)
-3. Generate a private key and save it securely
-4. Install the app on your target repository
-5. Note the App ID and Installation ID
-
-### Database Setup
-
-**Critical**: Always use a separate test or staging database:
-
-```env
-# ✅ Good - separate test database
-MONGODB_DB=oruk-test
-MONGODB_URI=mongodb://localhost:27017/oruk-test
-
-# ❌ Bad - production database
-MONGODB_DB=oruk-production
-```
-
-## Testing Methods
-
-### Method 1: End-to-End Testing via UI
-
-This method tests the complete user flow from form submission to GitHub issue creation.
-
-1. **Start the development server**:
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-
-2. **Navigate to the registration page**:
-   - Open your browser to `http://localhost:3000/developers/register`
-
-3. **Fill out the registration form** with test data:
-   - Name: "Test Service"
-   - Description: "This is a test service for GitHub integration"
-   - URL: "https://example.com/api"
-   - Publisher organisation name: "Test Publisher"
-   - Publisher organisation URL: "https://test-publisher.com"
-   - Publisher organisation email: "publisher@test.com"
-   - Developer organisation name: "Test Developer"
-   - Developer organisation URL: "https://test-developer.com"
-
-4. **Submit the form** and monitor the console output
-
-5. **Verify the results**:
-   - Check the browser console for success messages
-   - Navigate to your GitHub repository's Issues tab
-   - Look for a new issue with title: "Manual Verification Required: Test Service"
-
-### Method 2: Automated E2E Testing
-
-Run the existing Playwright tests to verify the registration flow:
+### Running E2E Tests
 
 ```bash
-# Run all end-to-end tests
-npm run e2e
-
-# Run specific test
-npx playwright test src/e2e/developers-register.spec.ts
-```
-
-The Playwright configuration automatically:
-- Uses the test database (`NODE_ENV=test`)
-- Starts a development server on localhost:3000
-- Runs tests in headless mode (configurable)
-
-### Method 3: Manual Script Testing
-
-Test GitHub issue creation for an existing service using the utility script:
-
-```bash
-# First, create a test service or get an existing service ID from your database
-# Then run the script with the service ID
-node src/scripts/create-github-issue.js 507f1f77bcf86cd799439011
-```
-
-This method is useful for:
-- Testing issue creation independently
-- Debugging GitHub API issues
-- Bulk creating issues for existing services
-
-### Method 4: Unit Testing
-
-Run the unit tests to verify the GitHub service logic:
-
-```bash
-# Run all tests
-npm test
+# Run all E2E tests
+yarn e2e
 
 # Run specific test file
-npm test src/lib/__tests__/github-service.test.ts
+npx playwright test src/e2e/developers-validator.spec.ts
 
-# Run tests in watch mode during development
-npm run test:watch
+# Run tests in UI mode (interactive debugging)
+npx playwright test --ui
+
+# Run tests in headed mode (see browser)
+npx playwright test --headed
+
+# Run tests with specific browser
+npx playwright test --project="Desktop Chrome"
 ```
 
-## Expected Behavior
+### Test Configuration
 
-When a service is successfully registered:
+E2E tests are configured via [playwright.config.ts](../playwright.config.ts):
 
-1. ✅ Service is saved to the MongoDB database with status `"pending"`
-2. ✅ A GitHub issue is created automatically
-3. ✅ Console logs display:
-   ```
-   Created GitHub issue #123 for service verification: https://github.com/tpximpact/oruk-standard-and-website/issues/123
-   ```
-4. ✅ If GitHub issue creation fails, an error is logged but service registration continues
-5. ✅ The service includes an `updateLink` property pointing to the update page
+- **Test Directory**: `/src/e2e`
+- **Timeout**: 30 seconds per test
+- **Retries**: 2 automatic retries on failure
+- **Base URL**: `http://localhost:3000` (configurable via `PORT` environment variable)
+- **Test Environment**: Uses test database via `MONGODB_DB` environment variable
 
-## Verifying GitHub Issue Content
+### Test Environment Setup
 
-A successfully created GitHub issue should contain:
+Create a `.env.test` file for test-specific configuration:
 
-### Issue Metadata
-- **Title**: "Manual Verification Required: [Service Name]"
-- **Labels**: `DASHBOARD`, `submission`
-- **Assignees**: Repository owner or configured assignees
+```dotenv
+# Test database - DO NOT use production database
+MONGODB_URI=mongodb://localhost:27017
+MONGODB_DB=oruk_test
 
-### Issue Body Structure
-The issue body should include:
+# Test API endpoints - point to development/staging services
+VALIDATOR_ENDPOINT=https://dev-validator.example.com
+DASHBOARD_ENDPOINT=https://dev-dashboard.example.com
+DASHBOARD_DETAILS_ENDPOINT=https://dev-dashboard.example.com/details
 
-1. **Service Details**
-   - Service ID (MongoDB ObjectId)
-   - Service Name
-   - Publisher name
-   - Developer name
-   - Registration date
-
-2. **URLs to Verify**
-   - Publisher URL (clickable link)
-   - Developer URL (clickable link)
-   - Service URL (clickable link)
-
-3. **Contact Information**
-   - Contact email address
-
-4. **Service Description**
-   - Full description as provided in registration
-
-5. **Verification Checklist**
-   - [ ] Verify publisher URL is accessible and legitimate
-   - [ ] Verify developer URL is accessible and legitimate
-   - [ ] Verify service URL is accessible and functional
-   - [ ] Verify contact email is valid and responsive
-   - [ ] Check service description for accuracy and completeness
-   - [ ] Validate service compliance with OR-UK standards
-   - [ ] Confirm service is not a duplicate registration
-
-6. **Admin Actions Section**
-   - Instructions for updating service status
-   - Guidance on adding verification notes
-
-7. **Next Steps**
-   - Clear workflow for completing verification
-   - Instructions for closing the issue
-
-## Troubleshooting
-
-### Issue: "Missing GitHub Client ID"
-
-**Error Message:**
-```
-Error: Missing GitHub Client ID
+# Development server port
+PORT=3000
 ```
 
-**Cause**: `GITHUB_APP_ID` environment variable is not set
+**Security Note**: Keep test credentials and endpoints separate from production. Never commit `.env.test` to version control.
 
-**Solution**: 
-- Check your `.env.local` file contains `GITHUB_APP_ID`
-- Verify the file is in the project root directory
-- Restart the development server after updating
+### Available Test Files
 
-### Issue: "Missing GitHub App Private Key"
+| Test File | Purpose | Coverage |
+|-----------|---------|----------|
+| `pagesReachable.spec.ts` | Tests all pages return HTTP 200 and contain expected content | All static and dynamic pages |
+| `developers-validator.spec.ts` | Tests validator functionality with pass/fail scenarios | Validator tool |
+| `dashboard.spec.ts` | Tests dashboard page loading and basic functionality | Dashboard overview |
+| `developers-dashboard-id.spec.ts` | Tests individual service feed detail pages | Dashboard detail views |
+| `community-directory.spec.ts` | Tests community directory navigation | Directory functionality |
+| `developers-register.spec.ts` | Tests service registration workflow | Registration forms |
+| `register.spec.ts` | Additional registration testing | Registration edge cases |
 
-**Error Message:**
-```
-Error: Missing GitHub App Private Key
-```
+### Known Limitations
 
-**Cause**: `GITHUB_APP_PRIVATE_KEY` environment variable is not set or incorrectly formatted
+- **Sorting Functionality**: Dashboard and directory sorting features are not currently covered by automated tests
+- **Version Switching**: Schema and API page version switching functionality lacks detailed test coverage
+- **Sub-page Interactivity**: Components beyond core functionality (added after the original brief) have limited interactivity testing
 
-**Solution**: 
-- Ensure the private key includes the full PEM format with BEGIN and END markers
-- Wrap the key in quotes if it contains newlines
-- Check that `\n` characters are properly formatted
+### Recommendations for Improvement
 
-### Issue: "Missing GitHub Installation ID"
+1. **Add sorting tests** for dashboard and directory tables
+2. **Test version switching** on schema and API documentation pages
+3. **Expand interactivity tests** for newer features
+4. **Add mobile viewport tests** (configuration exists but is currently commented out)
+5. **Enable cross-browser testing** (Firefox and Safari configurations are available)
 
-**Error Message:**
-```
-Error: Missing GitHub Installation ID
-```
+---
 
-**Cause**: `GITHUB_INSTALLATION_ID` environment variable is not set
+## Unit Testing with Vitest
 
-**Solution**: 
-- Get the Installation ID from your GitHub App's settings
-- Add it to your `.env.local` file
-- Restart the development server
+### Current Status
 
-### Issue: GitHub API Authentication Errors
+The project has unit test coverage for critical data layer components using Vitest and mocked dependencies. Current test coverage includes:
 
-**Error Message:**
-```
-GitHub API error (401): Unauthorized
-```
+- **Service Models** (`/src/models/__tests__/service.spec.ts`) - Zod schema validation for service data
+- **Service Repository** (`/src/repositories/__tests__/service-repository.spec.ts`) - Database operations with mocked MongoDB
+- **GitHub Service** (`/src/lib/__tests__/github-service.test.ts`) - GitHub integration for issue creation
 
-**Cause**: Invalid GitHub App credentials or expired private key
+### Vitest Configuration
 
-**Solution**: 
-1. Verify your GitHub App is installed on the repository
-2. Check that the private key hasn't been revoked
-3. Ensure the App ID and Installation ID are correct
-4. Regenerate the private key if necessary
+Unit tests are configured via [vitest.config.ts](../vitest.config.ts):
 
-### Issue: Repository Not Found
+- **Test Environment**: jsdom for React component testing
+- **TypeScript Support**: Native TypeScript support
+- **Path Aliases**: `@/` mapped to `src/` directory
+- **Test Exclusions**: E2E tests excluded from Vitest runs
 
-**Error Message:**
-```
-GitHub API error (404): Not Found
-```
+### Running Unit Tests
 
-**Cause**: Repository doesn't exist or app doesn't have access
+```bash
+# Run all unit tests
+yarn test
 
-**Solution**: 
-- Verify `GITHUB_REPO_OWNER` and `GITHUB_REPO_NAME` are correct
-- Ensure the GitHub App is installed on the repository
-- Check the app has "Issues" permission (Read & Write)
+# Run tests in watch mode (during development)
+yarn test:watch
 
-### Issue: Network Errors
+# Run tests in CI mode
+yarn test:ci
 
-**Error Message:**
-```
-Failed to create GitHub issue: Network error
+# Run tests with coverage
+yarn test:coverage
 ```
 
-**Cause**: No internet connection or GitHub API is temporarily unavailable
+### Existing Unit Test Coverage
 
-**Solution**: 
-- Check your internet connection
-- Visit [GitHub Status](https://www.githubstatus.com/) to check API availability
-- Review GitHub API rate limits
-- Retry the operation after a few minutes
+#### Service Model Tests (`service.spec.ts`)
+Tests Zod schema validation for:
+- `insertServiceSchema` - Validates service registration data
+- `serviceDocumentSchema` - Validates MongoDB document structure
+- `serviceResponseSchema` - Validates API response format
+- `toServiceResponse` - Tests document-to-response transformation
 
-### Issue: Service Registration Succeeds but No Issue Created
+#### Service Repository Tests (`service-repository.spec.ts`)
+Tests database operations with mocked MongoDB:
+- **`create()`** - Service creation with validation
+- **`findByPublisher()`** - Publisher-based queries
+- **`findByEmail()`** - Email-based queries
+- **`updateStatus() for Expanding Coverage
 
-**Cause**: GitHub issue creation is non-blocking; if it fails, service registration continues
+1. **Add utility function tests** for `/src/utilities` directory
+2. **Expand model tests** to cover edge cases and error conditions
+3. **Test server actions** that handle form submissions and mutations
+4. **Add integration tests** for API routes and endpoints
+5. **Consider React Testing Library** for component testing as Next.js testing practices continue to evolve
+6. **Increase repository test coverage** for additional query methods and error scenarios
+### Priority Areas for Additional Unit Test Coverage
 
-**Solution**: 
-1. Check server console logs for GitHub-related errors
-2. Verify all GitHub environment variables are set correctly
-3. Test GitHub connectivity independently using the script method
-4. Review GitHub App permissions
+While core data layer operations are tested, the `/src/utilities` directory would benefit from expanded coverage:
+
+- **`flattenSite.ts`** - Site structure flattening logic
+- **`dynamicSection.ts`** - Dynamic page generation and slugification
+- **Markdown processing utilities** - Content parsing and transformation
+- **API proxy utilities** - Request/response handling
+- **Additional vflattenSite.ts`** - Site structure flattening logic
+- **`dynamicSection.ts`** - Dynamic page generation and slugification
+- **Markdown processing utilities** - Content parsing and transformation
+- **API proxy utilities** - Request/response handling
+- **Validation helpers** - Data validation and sanitization
+
+### Recommendations
+
+1. **Implement utility function tests** as a priority
+2. **Test data models and Zod schemas** for validation logic
+3. **Add repository layer tests** with mocked MongoDB connections
+4. **Test server actions** that handle form submissions and mutations
+5. **Consider React Testing Library** for component testing as Next.js testing practices continue to evolve
+
+---
+
+## Visual Component Testing with Storybook
+
+### Current Status
+
+A **partial Storybook implementation** exists with stories for selected components. This work was descoped during development but remains current and functional.
+
+### Available Stories
+
+Currently implemented Storybook stories:
+
+- `Cookies.stories.js` - Cookie consent component
+- `Logo.stories.js` - Logo component variations
+- `Pagination.stories.js` - Pagination component states
+
+### Running Storybook
+
+**Note**: Storybook scripts may need to be added to `package.json` if not already present:
+
+```json
+{
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  }
+}
+```
+
+### Recommendations
+
+1. **Extend coverage** to additional components in `/src/components`
+2. **Integrate Chromatic** for visual regression testing
+3. **Document component props** and usage patterns
+4. **Create stories for complex components** like Dashboard, Validator, and DataModel viewers
+5. **Use Storybook** as living documentation for the component library
+
+---
 
 ## Testing Best Practices
 
-### 1. Use Isolated Test Environments
+### Development Workflow
 
-Always separate your testing from production:
+1. **Write tests alongside features** - Don't defer testing to later
+2. **Run E2E tests frequently** during development with `yarn e2e`
+3. **Use watch mode** for rapid unit test feedback during development
+4. **Verify test configuration** before committing via `.env.test` file
+
+### Environment Separation
+
+| Environment | Purpose | Database | API Endpoints |
+|-------------|---------|----------|---------------|
+| **Development** | Local development and testing | Local MongoDB or test cluster | Development API services |
+| **Staging** | Pre-production verification | Staging database | Staging API services |
+| **Production** | Live system | Production database | Production API services |
+
+**Critical**: Never run automated tests against production databases or APIs. Always use development or staging environments.
+
+### Continuous Integration
+
+For CI/CD pipelines:
 
 ```bash
-# Development/Testing
-MONGODB_DB=oruk-test
-NEXTAUTH_URL=http://localhost:3000
+# Install dependencies
+yarn install --frozen-lockfile
 
-# Staging
-MONGODB_DB=oruk-staging
-NEXTAUTH_URL=https://staging.oruk.example.com
+# Run linting
+yarn lint
 
-# ❌ Never test against production
-MONGODB_DB=oruk-production  # DON'T DO THIS FOR TESTING
+# Run unit tests in CI mode
+yarn test:ci
+
+# Run E2E tests (with test database)
+yarn e2e
 ```
 
-### 2. Clean Up Test Data
+### Test Data Management
 
-After testing:
-- Archive or delete test GitHub issues
-- Remove test services from the database
-- Document any issues encountered
+- **Use test-specific databases** (e.g., `oruk_test`) that can be safely reset
+- **Seed test data** before running test suites
+- **Clean up after tests** to maintain isolation
+- **Never use production data** in test environments
 
-### 3. Monitor Rate Limits
+---
 
-GitHub API has rate limits:
-- Check remaining rate limit: https://api.github.com/rate_limit
-- For GitHub Apps: 5,000 requests per hour per installation
-- Plan your testing to avoid exhausting limits
+## Future Improvements
 
-### 4. Test Error Scenarios
+The testing landscape has evolved significantly since project inception. The following areas would benefit from attention as time and budget allow:
 
-Verify error handling by:
-- Testing with invalid credentials
-- Simulating network failures
-- Testing with incorrect repository names
-- Verifying graceful degradation
+1. **Comprehensive Unit Test Suite** - Particularly for utilities and business logic
+2. **Enhanced E2E Coverage** - Sorting, filtering, and interactive features
+3. **Visual Regression Testing** - Automated screenshot comparison via Chromatic
+4. **Performance Testing** - Load testing and performance monitoring
+5. **Accessibility Testing** - Automated a11y checks integrated into test suites
+6. **API Contract Testing** - Validate external API integrations
+7. **Mobile Testing** - Enable mobile viewport tests in Playwright config
 
-### 5. Validate Issue Content
+---
 
-Always check that created issues contain:
-- All required service information
-- Properly formatted links
-- Correct labels and assignees
-- Functional verification checklist
+## Troubleshooting
 
-## Continuous Integration Testing
+### Common Issues
 
-The project uses GitHub Actions for CI/CD. To test GitHub integration in CI:
+**E2E Tests Fail to Start**
+- Verify `.env.test` file exists with correct test database configuration
+- Ensure test database is accessible and not the production database
+- Check that port 3000 is available or set a different `PORT` in `.env.test`
 
-1. Add GitHub App credentials as repository secrets
-2. Configure test environment variables in the workflow
-3. Use a dedicated test repository for CI issue creation
-4. Clean up test issues automatically after test runs
+**Tests Timeout**
+- Increase timeout in `playwright.config.ts` if testing slow endpoints
+- Verify network connectivity to external test services
+- Check that dev server starts successfully with test configuration
 
-## Staging Environment Testing
+**Vitest Cannot Find Modules**
+- Verify `alias` in `vitest.config.ts` is correct
+- Ensure TypeScript paths in `tsconfig.json` align with Vitest config
+- Check that `@/` alias resolves to `src/` directory
 
-Before deploying to production, test on staging:
+**Storybook Won't Start**
+- Install Storybook dependencies: `npx storybook@latest init`
+- Check for conflicting port usage (default 6006)
+- Verify story files use correct Storybook format
 
-1. **Configure staging environment variables**:
-   ```env
-   GITHUB_REPO_OWNER=tpximpact
-   GITHUB_REPO_NAME=oruk-standard-and-website-staging-tests
-   MONGODB_DB=oruk-staging
-   NEXTAUTH_URL=https://staging.oruk.example.com
-   ```
-
-2. **Deploy to staging**:
-   - Use your deployment platform (Vercel, etc.)
-   - Verify all environment variables are set correctly
-
-3. **Perform smoke tests**:
-   - Register a test service via staging UI
-   - Verify GitHub issue creation
-   - Test the complete verification workflow
-
-4. **Monitor and validate**:
-   - Check application logs for errors
-   - Verify database entries
-   - Confirm GitHub issues are created correctly
-
-## Production Considerations
-
-While this document focuses on testing, note these production considerations:
-
-- **Environment Variables**: Ensure all GitHub variables are set in production
-- **Error Monitoring**: Set up alerts for GitHub API failures
-- **Rate Limiting**: Monitor GitHub API usage and implement backoff strategies if needed
-- **Retry Logic**: Consider adding retry logic for transient failures
-- **Logging**: Ensure adequate logging for debugging production issues
-- **Database Backups**: Regular backups before major deployments
-
-## Related Documentation
-
-- [GitHub Verification Workflow](./github-verification.md) - Full workflow documentation
-- [Service Registration](../src/actions/service-actions.ts) - Service action implementation
-- [GitHub Service](../src/lib/github-service.ts) - GitHub integration code
-- [GitHub Client](../src/lib/github.ts) - GitHub App authentication setup
+---
 
 ## Additional Resources
 
-- [Octokit Documentation](https://octokit.github.io/rest.js/)
-- [GitHub Apps Documentation](https://docs.github.com/en/apps)
-- [GitHub REST API Reference](https://docs.github.com/en/rest)
-- [Playwright Testing Documentation](https://playwright.dev/)
-- [Jest Testing Framework](https://jestjs.io/)
+- [Playwright Documentation](https://playwright.dev/docs/intro)
+- [Vitest Documentation](https://vitest.dev/guide/)
+- [Storybook Documentation](https://storybook.js.org/docs)
+- [Next.js Testing Documentation](https://nextjs.org/docs/app/building-your-application/testing)
+- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
 
-## Revision History
+---
 
-| Date | Version | Changes |
-|------|---------|---------|
-| 2026-01-09 | 1.0 | Initial wiki version with corrections for GitHub App authentication and environment safety |
+## Contributing
+
+When adding new features:
+
+1. **Add E2E tests** for new pages or user flows
+2. **Write unit tests** for utility functions and business logic
+3. **Create Storybook stories** for new UI components
+4. **Update this guide** with any new testing patterns or configurations
+5. **Test against development environment** before submitting pull requests
+
+For questions or improvements to testing strategy, open an issue on the [GitHub repository](https://github.com/OpenReferralUK/oruk-standard-and-website/issues).

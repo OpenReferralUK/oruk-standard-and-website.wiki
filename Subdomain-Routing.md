@@ -124,4 +124,4 @@ Alternatively, test on staging/production environments where DNS is properly con
 1. **Analytics**: Consider tracking subdomain redirect usage to inform deprecation decisions
 2. **Monitoring**: Set up monitoring to detect broken redirects or configuration issues
 3. **Documentation**: Keep this wiki page updated as subdomain mappings change
-4. **Sunset Plan**: Develop a communication strategy for eventually sunsetting legacy subdomains after sufficient transition period
+4. **Sunset Plan**: Develop a communication strategy for eventually sunsetting legacy subdomains after sufficient transition period.

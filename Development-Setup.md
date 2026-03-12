@@ -8,7 +8,7 @@ Before you begin, ensure you have the following installed on your system:
 
 ### Required Software
 
-- **Node.js** (v18 or higher recommended)
+- **Node.js** (v20+ LTS recommended)
   - Check version: `node --version`
   - Download from: [nodejs.org](https://nodejs.org/)
   
@@ -31,7 +31,7 @@ Before you begin, ensure you have the following installed on your system:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/tpximpact/oruk-standard-and-website.git
+git clone https://github.com/OpenReferralUK/oruk-standard-and-website.git
 cd oruk-standard-and-website
 ```
 
@@ -53,7 +53,7 @@ This will install all required dependencies listed in `package.json`, including:
 
 **Development Dependencies:**
 - TypeScript 5.9 (type checking)
-- Jest (unit testing)
+- Vitest (unit testing)
 - Playwright (E2E testing)
 - ESLint (code linting)
 - Prettier (code formatting)
@@ -207,7 +207,7 @@ yarn upd
 
 ### Testing
 
-#### Unit Tests (Jest)
+#### Unit Tests (Vitest)
 ```bash
 # Run all tests
 yarn test
@@ -287,7 +287,7 @@ oruk-standard-and-website/
 │   └── info/
 ├── public/              # Static assets
 ├── docs/                # Documentation
-└── [config files]       # TypeScript, Jest, Playwright, etc.
+└── [config files]       # TypeScript, Vitest, Playwright, etc.
 ```
 
 ## Common Issues and Solutions
@@ -340,15 +340,11 @@ Once your development environment is set up:
 - [React Documentation](https://react.dev/)
 - [MongoDB Node.js Driver](https://www.mongodb.com/docs/drivers/node/)
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
-- [Jest Testing Framework](https://jestjs.io/docs/getting-started)
+- [Vitest Testing Framework](https://vitest.dev/)
 - [Playwright Testing](https://playwright.dev/docs/intro)
 
 ## Getting Help
 
-- **GitHub Issues**: [github.com/tpximpact/oruk-standard-and-website/issues](https://github.com/tpximpact/oruk-standard-and-website/issues)
+- **GitHub Issues**: [github.com/OpenReferralUK/oruk-standard-and-website/issues](https://github.com/OpenReferralUK/oruk-standard-and-website/issues)
 - **Community Forum**: [forum.openreferraluk.org](https://forum.openreferraluk.org/)
 - **International Forum**: [forum.openreferral.org](https://forum.openreferral.org/)
-
----
-
-**Last Updated:** January 2026

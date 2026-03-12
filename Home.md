@@ -1,172 +1,120 @@
-# OpenReferralUK Standard and Website Wiki
+# Open Referral UK Standard and Website Wiki
 
-Welcome to the ORUK Standard and Website project wiki. This wiki provides developer documentation, guides, and reference materials for contributing to the Open Referral UK platform.
+This wiki is the main technical handbook for the Open Referral UK standard and website project. Use it as the starting point for local setup, testing, deployment, content management, and operational workflows.
 
-## 📖 About the Project
+## Project Overview
 
-ORUK Standard and Website is a repository that implements the Open Referral concepts for UK service directories. This project is a web application built with Next.js, React, and TypeScript, providing a discoverable, consistent directory of social, health and community support services using OpenReferral standards.
+The project delivers the Open Referral UK website and related developer tooling. The application is built with Next.js, React, TypeScript, and MongoDB, and supports public-facing content, developer resources, validation tooling, and service registration workflows.
 
-**Status:** Active development — check [Issues](https://github.com/tpximpact/oruk-standard-and-website/issues) and [Pull Requests](https://github.com/tpximpact/oruk-standard-and-website/pulls) for current work.
+Primary repository:
+[OpenReferralUK/oruk-standard-and-website](https://github.com/OpenReferralUK/oruk-standard-and-website)
 
-## 🎯 Project Goals
+Live environments:
 
-- Implement an OpenReferral-compatible data model for UK service directories
-- Provide an easy local development environment and deployment instructions
-- Maintain clear contribution guidelines and code quality through tests and linters
-- Make data import/export workflows reproducible and auditable
+- Production: [openreferraluk.org](https://openreferraluk.org)
+- Staging: [staging.openreferraluk.org](https://staging.openreferraluk.org)
 
-## 📚 Documentation
+## Start Here
 
-**The primary technical documentation is maintained on this wiki.** Navigate the pages below or use the sidebar to explore all available documentation.
+If you are new to the project, read these pages in order:
 
-### Core Documentation
+1. [Developer Onboarding Guide](Developer-Onboarding-Guide)
+2. [Development Setup](Development-Setup)
+3. [Testing Guide](Testing-Guide)
+4. [Website Deployment Guide](Website-Deployment-Guide)
 
-#### Developer Resources
-
-- **[Developer Onboarding Guide](https://github.com/tpximpact/oruk-standard-and-website/wiki/Developer-Onboarding-Guide)** - Get started with development
-- **[Development Setup](https://github.com/tpximpact/oruk-standard-and-website/wiki/Development-Setup)** - Setting up your local environment
-- **[Testing Guide](https://github.com/tpximpact/oruk-standard-and-website/wiki/Testing-Guide)** - Testing practices and guidelines
-- **[Testing GitHub Integration](https://github.com/tpximpact/oruk-standard-and-website/wiki/Testing-GitHub-Integration)** - GitHub integration testing
-
-#### Technical Guides
-
-- **[Managing Website Content](https://github.com/tpximpact/oruk-standard-and-website/wiki/Managing-Website-Content)** - Content management and markdown usage
-- **[Subdomain Routing](https://github.com/tpximpact/oruk-standard-and-website/wiki/Subdomain-Routing)** - Subdomain configuration and routing
-- **[GitHub Issue Creation for Service Verification](https://github.com/tpximpact/oruk-standard-and-website/wiki/GitHub-Issue-Creation-for-Service-Verification)** - Automated issue creation workflow
-
-#### Accessibility
-
-- **[A11y](https://github.com/tpximpact/oruk-standard-and-website/wiki/A11y)** - Accessibility guidelines and testing
-
-## 🚀 Quick Start
-
-### For Users
-
-Visit the live site: **[openreferraluk.org](https://openreferraluk.org)**
-
-### For Developers
+## Quick Start
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/tpximpact/oruk-standard-and-website.git
+git clone https://github.com/OpenReferralUK/oruk-standard-and-website.git
 cd oruk-standard-and-website
-
-# 2. Install dependencies
 yarn install
-
-# 3. Set up environment variables
-cp .env.example .env.local
-# Edit .env.local with your configuration
-
-# 4. Start development server
+cp .env.local.example .env.local
 yarn dev
-
-# 5. Open in browser
-open http://localhost:3000
 ```
 
-For detailed setup instructions, see the [Development Setup](https://github.com/tpximpact/oruk-standard-and-website/wiki/Development-Setup) page.
+Open [http://localhost:3000](http://localhost:3000) once the app is running.
 
-## 🛠️ Tech Stack
+For the full environment setup, including MongoDB and environment variables, see [Development Setup](Development-Setup).
 
-- **JavaScript**: 44.9% | **TypeScript**: 37.2% | **CSS**: 17.9%
-- **Framework**: Next.js 16.1.6 with React 19.2.4
-- **Database**: MongoDB 7.0.0
-- **Schema Validation**: Zod 4.3.6
-- **Testing**: Jest 30, Playwright 1.58
-- **Deployment**: Vercel with CI/CD
-- **Version Control**: Git with Husky pre-commit hooks
+## Common Tasks
 
-For the complete dependency list, see [package.json](https://github.com/tpximpact/oruk-standard-and-website/blob/main/package.json).
+### Join the Project
 
-## 🤝 Contributing
+- [Developer Onboarding Guide](Developer-Onboarding-Guide) for the full setup path
+- [Development Setup](Development-Setup) for required software, environment variables, and local services
 
-We welcome contributions! Here's how to get involved:
+### Run Quality Checks
 
-1. **Fork the repository** and create a feature branch
-2. **Follow code style** and commit message conventions
-3. **Include tests** for new features or bug fixes
-4. **Open a Pull Request** against the `main` branch with a clear description
-5. **Link to issues** when appropriate
+- [Testing Guide](Testing-Guide) for test strategy and commands
+- [Testing GitHub Integration](Testing-GitHub-Integration) for GitHub app and integration testing
 
-For detailed contribution guidelines, see the [Developer Onboarding Guide](https://github.com/tpximpact/oruk-standard-and-website/wiki/Developer-Onboarding-Guide).
+### Manage Website Content
 
-### Development Workflow
+- [Managing Website Content](Managing-Website-Content) for markdown, content updates, and publishing workflows
+
+### Deploy and Operate
+
+- [Website Deployment Guide](Website-Deployment-Guide) for Vercel, MongoDB Atlas, and branch promotion
+- [Subdomain Routing](Subdomain-Routing) for routing and environment domain behaviour
+
+### Work With Service Verification
+
+- [GitHub Issue Creation for Service Verification](GitHub-Issue-Creation-for-Service-Verification) for the automated issue workflow
+
+### Check Accessibility
+
+- [Accessibility](Accessibility) for accessibility standards, review expectations, and testing guidance
+
+## Documentation Index
+
+### Contributor Guides
+
+- [Developer Onboarding Guide](Developer-Onboarding-Guide)
+- [Development Setup](Development-Setup)
+- [Testing Guide](Testing-Guide)
+- [Testing GitHub Integration](Testing-GitHub-Integration)
+
+### Operational Guides
+
+- [Managing Website Content](Managing-Website-Content)
+- [Website Deployment Guide](Website-Deployment-Guide)
+- [Subdomain Routing](Subdomain-Routing)
+- [GitHub Issue Creation for Service Verification](GitHub-Issue-Creation-for-Service-Verification)
+
+### Quality and Standards
+
+- [Accessibility](Accessibility)
+
+## Useful Commands
 
 ```bash
-# Code quality checks
-yarn lint              # Lint and auto-fix
-yarn type-check        # TypeScript validation
-yarn validate          # Run all checks (lint + types + tests)
-
-# Testing
-yarn test              # Unit tests
-yarn test:coverage     # Coverage report
-yarn e2e               # End-to-end tests
-
-# Building
-yarn build             # Production build
-yarn start             # Serve production build
+yarn dev
+yarn test
+yarn e2e
+yarn lint
+yarn build
 ```
 
-## 🔗 Important Links
+Check the repository scripts for the full list of available commands:
+[package.json](https://github.com/OpenReferralUK/oruk-standard-and-website/blob/main/package.json)
 
-### Project Resources
+## Project Links
 
-- **Repository**: [github.com/tpximpact/oruk-standard-and-website](https://github.com/tpximpact/oruk-standard-and-website)
-- **Issues**: [github.com/tpximpact/oruk-standard-and-website/issues](https://github.com/tpximpact/oruk-standard-and-website/issues)
-- **Pull Requests**: [github.com/tpximpact/oruk-standard-and-website/pulls](https://github.com/tpximpact/oruk-standard-and-website/pulls)
-- **Releases**: [github.com/tpximpact/oruk-standard-and-website/releases](https://github.com/tpximpact/oruk-standard-and-website/releases)
-- **Actions (CI/CD)**: [github.com/tpximpact/oruk-standard-and-website/actions](https://github.com/tpximpact/oruk-standard-and-website/actions)
+- Repository: [github.com/OpenReferralUK/oruk-standard-and-website](https://github.com/OpenReferralUK/oruk-standard-and-website)
+- Issues: [github.com/OpenReferralUK/oruk-standard-and-website/issues](https://github.com/OpenReferralUK/oruk-standard-and-website/issues)
+- Pull requests: [github.com/OpenReferralUK/oruk-standard-and-website/pulls](https://github.com/OpenReferralUK/oruk-standard-and-website/pulls)
+- Actions: [github.com/OpenReferralUK/oruk-standard-and-website/actions](https://github.com/OpenReferralUK/oruk-standard-and-website/actions)
+- Releases: [github.com/OpenReferralUK/oruk-standard-and-website/releases](https://github.com/OpenReferralUK/oruk-standard-and-website/releases)
 
-### Live Sites
+Developer resources:
 
-- **Production**: [openreferraluk.org](https://openreferraluk.org)
-- **Staging**: [staging.openreferraluk.org](https://staging.openreferraluk.org)
+- Dashboard: [openreferraluk.org/developers/dashboard](https://openreferraluk.org/developers/dashboard)
+- Validator: [openreferraluk.org/developers/validator](https://openreferraluk.org/developers/validator)
+- API documentation: [openreferraluk.org/developers/api](https://openreferraluk.org/developers/api)
 
-### External Services
-
-- **Dashboard**: [openreferraluk.org/developers/dashboard](https://openreferraluk.org/developers/dashboard)
-- **Validator**: [openreferraluk.org/developers/validator](https://openreferraluk.org/developers/validator)
-- **API Documentation**: [openreferraluk.org/developers/api](https://openreferraluk.org/developers/api)
-
-## 📋 Additional Resources
-
-For quick reference, the main repository also contains:
-
-- **[README.md](https://github.com/tpximpact/oruk-standard-and-website/blob/main/README.md)** - Project overview, quick start, and getting started guide
-- **[package.json](https://github.com/tpximpact/oruk-standard-and-website/blob/main/package.json)** - Complete dependency list and available scripts
-- **[Legacy Documentation](https://github.com/tpximpact/oruk-standard-and-website/blob/main/docs/legacy-documentation-and-design-decisions.md)** - Archived historical documentation
-
-## 🐛 Reporting Issues & Support
-
-- **Bugs & Feature Requests**: Open a [GitHub issue](https://github.com/tpximpact/oruk-standard-and-website/issues/new)
-- **Security Issues**: Report privately to the maintainers
-- **Questions**: Use GitHub Discussions or mention maintainers in issues
-
-## 📄 License
-
-This project uses dual licensing:
-
-- **Content & Documentation**: [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)
-- **Source Code**: [BSD 3-Clause License](https://github.com/tpximpact/oruk-standard-and-website/blob/main/LICENSE)
-
-See the [LICENSE](https://github.com/tpximpact/oruk-standard-and-website/blob/main/LICENSE) file for complete terms.
-
-## 👥 Contact / Maintainers
-
-- **Primary Repo**: [github.com/tpximpact/oruk-standard-and-website](https://github.com/tpximpact/oruk-standard-and-website)
-- **Issues & PRs**: Best way to engage with contributors
-- **Private Contact**: Reach out to maintainers directly for sensitive matters
-
----
-
-### 📝 Clone this wiki locally
+## Wiki Repository
 
 ```bash
-git clone https://github.com/tpximpact/oruk-standard-and-website.wiki.git
+git clone https://github.com/OpenReferralUK/oruk-standard-and-website.wiki.git
 ```
-
----
-
-*Last updated: February 04, 2026*
