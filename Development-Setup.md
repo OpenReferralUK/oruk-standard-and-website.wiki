@@ -31,8 +31,8 @@ Before you begin, ensure you have the following installed on your system:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/tpximpact/mhclg-oruk.git
-cd mhclg-oruk
+git clone https://github.com/tpximpact/oruk-standard-and-website.git
+cd oruk-standard-and-website
 ```
 
 ### 2. Install Dependencies
@@ -268,7 +268,7 @@ The project includes TypeScript support. For optimal development experience:
 ## Project Structure Overview
 
 ```
-mhclg-oruk/
+oruk-standard-and-website/
 ├── src/
 │   ├── app/              # Next.js App Router pages
 │   ├── components/       # Reusable React components
@@ -345,7 +345,7 @@ Once your development environment is set up:
 
 ## Getting Help
 
-- **GitHub Issues**: [github.com/tpximpact/mhclg-oruk/issues](https://github.com/tpximpact/mhclg-oruk/issues)
+- **GitHub Issues**: [github.com/tpximpact/oruk-standard-and-website/issues](https://github.com/tpximpact/oruk-standard-and-website/issues)
 - **Community Forum**: [forum.openreferraluk.org](https://forum.openreferraluk.org/)
 - **International Forum**: [forum.openreferral.org](https://forum.openreferral.org/)
 

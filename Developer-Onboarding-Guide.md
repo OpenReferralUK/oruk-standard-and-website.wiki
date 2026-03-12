@@ -14,7 +14,7 @@ This guide covers all of the frontend NextJS website, backend .Net Web API, and 
 - [MongoDB Atlas Setup](#mongodb-atlas-setup)
 - [Cloning the Repositories](#cloning-the-repositories)
 - [Option: Develop in VS Code Dev Containers](#option-develop-in-vs-code-dev-containers)
-- [Frontend Setup (mhclg-oruk)](#frontend-setup-mhclg-oruk)
+- [Frontend Setup (oruk-standard-and-website)](#frontend-setup-oruk-standard-and-website)
 - [Backend Setup (OpenReferralApi)](#backend-setup-openreferralapi)
 - [Running the Development Environment](#running-the-development-environment)
 - [Development Workflow](#development-workflow)
@@ -28,7 +28,7 @@ This guide covers all of the frontend NextJS website, backend .Net Web API, and 
 
 Open Referral UK consists of two main repositories:
 
-### 1. **mhclg-oruk** (Frontend)
+### 1. **oruk-standard-and-website** (Frontend)
 - **Technology**: Next.js 16 with React 19 and TypeScript
 - **Purpose**: Public-facing website with API documentation, validator tools, dashboard, and content management
 - **Port**: 3000
@@ -137,7 +137,7 @@ Open VS Code and install these extensions:
 4. **Docker** (`ms-azuretools.vscode-docker`) - Docker support
 5. **Error Lens** (`usernamehw.errorlens`) - Inline error highlighting
 
-**For Frontend (mhclg-oruk):**
+**For Frontend (oruk-standard-and-website):**
 6. **ES7+ React/Redux/React-Native snippets** (`dsznajder.es7-react-js-snippets`)
 7. **JavaScript and TypeScript Nightly** (`ms-vscode.vscode-typescript-next`)
 8. **Path Intellisense** (`christian-kohler.path-intellisense`)
@@ -226,7 +226,7 @@ mkdir C:\dev\TpxImpact
 cd C:\dev\TpxImpact
 
 # Clone repositories
-git clone https://github.com/tpximpact/mhclg-oruk.git
+git clone https://github.com/tpximpact/oruk-standard-and-website.git
 git clone https://github.com/tpximpact/OpenReferralApi.git
 
 # Verify
@@ -240,7 +240,7 @@ mkdir -p ~/dev/TpxImpact
 cd ~/dev/TpxImpact
 
 # Clone repositories
-git clone https://github.com/tpximpact/mhclg-oruk.git
+git clone https://github.com/tpximpact/oruk-standard-and-website.git
 git clone https://github.com/tpximpact/OpenReferralApi.git
 
 # Verify
@@ -248,7 +248,7 @@ ls -la
 ```
 
 You should now have two directories:
-- `mhclg-oruk/` (Frontend)
+- `oruk-standard-and-website/` (Frontend)
 - `OpenReferralApi/` (Backend)
 
 ---
@@ -257,7 +257,7 @@ You should now have two directories:
 
 Create or update `.vscode/settings.json` in each project:
 
-**For mhclg-oruk:**
+**For oruk-standard-and-website:**
 ```json
 {
   "editor.defaultFormatter": "esbenp.prettier-vscode",
@@ -299,11 +299,11 @@ Prefer an isolated toolchain? You can work entirely inside VS Code Dev Container
 - Docker Desktop running
 - VS Code Dev Containers extension (`ms-vscode-remote.remote-containers`)
 
-### Frontend (mhclg-oruk)
-1. Create `mhclg-oruk/.devcontainer/devcontainer.json`:
+### Frontend (oruk-standard-and-website)
+1. Create `oruk-standard-and-website/.devcontainer/devcontainer.json`:
 ```json
 {
-  "name": "mhclg-oruk (devcontainer)",
+  "name": "oruk-standard-and-website (devcontainer)",
   "dockerComposeFile": "../docker-compose.yml",
   "service": "nextjs",
   "workspaceFolder": "/app",
@@ -321,8 +321,8 @@ Prefer an isolated toolchain? You can work entirely inside VS Code Dev Container
   }
 }
 ```
-2. Place your `.env.local` in `mhclg-oruk/` before rebuilding so it’s available inside the container.
-3. In VS Code: open `mhclg-oruk/`, run “Dev Containers: Rebuild and Reopen in Container,” then use the integrated terminal to run `yarn dev`.
+2. Place your `.env.local` in `oruk-standard-and-website/` before rebuilding so it’s available inside the container.
+3. In VS Code: open `oruk-standard-and-website/`, run “Dev Containers: Rebuild and Reopen in Container,” then use the integrated terminal to run `yarn dev`.
 
 ### Backend (OpenReferralApi)
 1. Create `OpenReferralApi/.devcontainer/devcontainer.json`:
@@ -360,12 +360,12 @@ Prefer an isolated toolchain? You can work entirely inside VS Code Dev Container
 
 ---
 
-## Frontend Setup (mhclg-oruk)
+## Frontend Setup (oruk-standard-and-website)
 
 ### Navigate to Project
 
 ```bash
-cd mhclg-oruk
+cd oruk-standard-and-website
 ```
 
 ### Install Dependencies
@@ -548,7 +548,7 @@ Application started. Press Ctrl+C to shut down.
 
 **Terminal 2 - Frontend:**
 ```bash
-cd mhclg-oruk
+cd oruk-standard-and-website
 yarn dev
 ```
 
@@ -586,7 +586,7 @@ Create `.vscode/tasks.json` in workspace root:
       "command": "yarn",
       "args": ["dev"],
       "options": {
-        "cwd": "${workspaceFolder}/mhclg-oruk"
+        "cwd": "${workspaceFolder}/oruk-standard-and-website"
       },
       "isBackground": true,
       "problemMatcher": []
@@ -623,7 +623,7 @@ Open your browser and check:
 
 ### Making Changes
 
-#### Frontend (mhclg-oruk)
+#### Frontend (oruk-standard-and-website)
 
 The Next.js development server supports **hot reloading**:
 - Edit any `.tsx`, `.ts`, `.css` file
@@ -672,7 +672,7 @@ With `dotnet watch run`, changes to `.cs` files automatically reload the applica
 
 **Before committing** (frontend):
 ```bash
-cd mhclg-oruk
+cd oruk-standard-and-website
 yarn lint          # Fix linting issues
 yarn type-check    # Check TypeScript types
 yarn test          # Run unit tests
@@ -693,7 +693,7 @@ dotnet test        # Run unit tests
 
 **Unit Tests (Jest):**
 ```bash
-cd mhclg-oruk
+cd oruk-standard-and-website
 yarn test                    # Run once
 yarn test:watch             # Watch mode
 yarn test:coverage          # With coverage
@@ -873,7 +873,7 @@ Now that your environment is set up, here's how to become productive:
 ### 1. Familiarize Yourself with the Codebase
 
 **Frontend:**
-- Read through [mhclg-oruk/README.md](mhclg-oruk/README.md)
+- Read through [oruk-standard-and-website/README.md](oruk-standard-and-website/README.md)
 - Explore `src/app/` to understand routing
 - Look at `src/components/` for reusable components
 - Check `content/` to see how content is managed
@@ -964,7 +964,7 @@ dotnet restore        # Restore dependencies
 
 - [Open Referral Global Forum](https://forum.openreferral.org/)
 - [Open Referral UK Forum](https://forum.openreferraluk.org/)
-- [GitHub Discussions](https://github.com/tpximpact/mhclg-oruk/discussions)
+- [GitHub Discussions](https://github.com/tpximpact/oruk-standard-and-website/discussions)
 
 ---
 

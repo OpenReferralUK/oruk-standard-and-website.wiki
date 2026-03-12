@@ -31,7 +31,7 @@ MIIEpAIBAAKCAQEAzvV7q...
 
 # Repository Configuration
 GITHUB_REPO_OWNER=tpximpact              # Repository owner
-GITHUB_REPO_NAME=mhclg-oruk              # Repository name
+GITHUB_REPO_NAME=oruk-standard-and-website              # Repository name
 GITHUB_ISSUE_ASSIGNEES=username1,username2  # (Optional) Comma-separated list
 
 # Application URL
@@ -154,7 +154,7 @@ When a service is successfully registered:
 2. ✅ A GitHub issue is created automatically
 3. ✅ Console logs display:
    ```
-   Created GitHub issue #123 for service verification: https://github.com/tpximpact/mhclg-oruk/issues/123
+   Created GitHub issue #123 for service verification: https://github.com/tpximpact/oruk-standard-and-website/issues/123
    ```
 4. ✅ If GitHub issue creation fails, an error is logged but service registration continues
 5. ✅ The service includes an `updateLink` property pointing to the update page
@@ -369,7 +369,7 @@ Before deploying to production, test on staging:
 1. **Configure staging environment variables**:
    ```env
    GITHUB_REPO_OWNER=tpximpact
-   GITHUB_REPO_NAME=mhclg-oruk-staging-tests
+   GITHUB_REPO_NAME=oruk-standard-and-website-staging-tests
    MONGODB_DB=oruk-staging
    NEXTAUTH_URL=https://staging.oruk.example.com
    ```

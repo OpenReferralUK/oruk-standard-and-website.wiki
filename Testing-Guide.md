@@ -313,4 +313,4 @@ When adding new features:
 4. **Update this guide** with any new testing patterns or configurations
 5. **Test against development environment** before submitting pull requests
 
-For questions or improvements to testing strategy, open an issue on the [GitHub repository](https://github.com/tpximpact/mhclg-oruk/issues).
+For questions or improvements to testing strategy, open an issue on the [GitHub repository](https://github.com/tpximpact/oruk-standard-and-website/issues).
